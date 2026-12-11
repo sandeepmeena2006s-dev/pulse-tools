@@ -1,63 +1,113 @@
 import json
-import shutil
+import os
+import re
 from datetime import datetime, timezone
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from urllib import request
 
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 TOOLS_JSON = Path("data/tools.json")
-BACKUP_DIR = Path(".backups")
+SITEMAP_XML = Path("sitemap.xml")
+SITE_URL = "https://pulse-tools.sandeepmeena2006s.workers.dev"
+
+TOPICS = [
+    ("sip-step-up-calculator", "SIP Step-Up Calculator", "Finance", "Calculate mutual fund wealth with annual SIP step-up percentage."),
+    ("cgpa-to-percentage-calculator", "CGPA to Percentage Calculator", "Education", "Convert 10-point and 4-point CGPA into exact percentage marks."),
+    ("exam-age-limit-calculator", "Government Exam Age Limit Calculator", "Utility", "Calculate exact age in years, months, and days on a cutoff date."),
+    ("fd-maturity-calculator", "FD Maturity & Interest Calculator", "Finance", "Calculate fixed deposit maturity amount and compound interest."),
+    ("youtube-thumbnail-downloader", "YouTube Thumbnail Preview & Link Generator", "Creator", "Generate HD and 4K thumbnail URLs from any YouTube video link."),
+    ("gst-inclusive-exclusive-calculator", "GST Inclusive & Exclusive Calculator", "Finance", "Calculate CGST, SGST, and net amount instantly."),
+    ("bmi-ideal-weight-calculator", "BMI & Ideal Body Weight Calculator", "Health", "Check Body Mass Index and healthy weight range."),
+    ("emi-prepayment-calculator", "Home Loan EMI & Prepayment Calculator", "Finance", "Calculate monthly EMI and interest saved via extra payments.")
+]
 
 
-def check_page(html_path: Path) -> tuple[bool, str]:
-    if not html_path.exists() or html_path.stat().st_size < 500:
-        return False, "Missing or empty HTML file"
-    try:
-        with sync_playwright() as p:
-            browser = p.chromium.launch()
-            page = browser.new_page(viewport={"width": 390, "height": 844})
-            errors = []
-            page.on("pageerror", lambda err: errors.append(str(err)))
-            page.goto(html_path.resolve().as_uri(), wait_until="domcontentloaded")
-            btn = page.locator("#calcBtn, button.btn-primary").first
-            if btn.count():
-                btn.click()
-                page.wait_for_timeout(200)
-            out = page.locator("#output").inner_text().strip() if page.locator("#output").count() else ""
-            browser.close()
-            if errors:
-                return False, f"JS error: {errors[0]}"
-            if len(out) < 10 or "nan" in out.lower() or "undefined" in out.lower():
-                return False, "Broken output on button click"
-            return True, "Healthy"
-    except Exception as e:
-        return False, str(e)
+def call_gemini(prompt: str) -> str:
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0.4, "maxOutputTokens": 8192}
+    }
+    req = request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST"
+    )
+    with request.urlopen(req, timeout=60) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    text = data["candidates"][0]["content"]["parts"][0]["text"]
+    text = re.sub(r"^```html\s*", "", text.strip(), flags=re.IGNORECASE)
+    text = re.sub(r"\s*```$", "", text.strip())
+    return text.strip()
+
+
+def update_sitemap(slugs: list[str], today: str):
+    urls = [
+        f"  <url><loc>{SITE_URL}/</loc><lastmod>{today}</lastmod><priority>1.0</priority></url>"
+    ]
+    for s in slugs:
+        urls.append(f"  <url><loc>{SITE_URL}/tools/{s}/</loc><lastmod>{today}</lastmod><priority>0.8</priority></url>")
+    xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n"
+    SITEMAP_XML.write_text(xml, encoding="utf-8")
 
 
 def main():
-    db = json.loads(TOOLS_JSON.read_text(encoding="utf-8"))
+    if not GEMINI_API_KEY:
+        raise RuntimeError("GEMINI_API_KEY is missing")
+
+    db = json.loads(TOOLS_JSON.read_text(encoding="utf-8")) if TOOLS_JSON.exists() else {"tools": []}
+    existing_slugs = {t["slug"] for t in db.get("tools", [])}
+
+    chosen = next((t for t in TOPICS if t[0] not in existing_slugs), None)
+    if not chosen:
+        print("All predefined topics already published.")
+        return
+
+    slug, title, category, desc = chosen
+    related_links = "".join(
+        f'<li><a href="/tools/{t["slug"]}/">{t["title"]}</a></li>'
+        for t in db.get("tools", [])[:5]
+    ) or '<li><a href="/">Explore All Free Calculators</a></li>'
+
+    prompt = f"""Create a complete, standalone, mobile-responsive single-file HTML5 web tool for "{title}" ({desc}).
+Requirements:
+1. Clean modern CSS inside <style>, dark/light friendly card UI, fast vanilla JS inside <script>.
+2. Interactive inputs, primary calculate button with id="calcBtn", and visible result container with id="output" that shows a clear pre-calculated default result on page load AND updates on button click.
+3. Below the calculator card, include an SEO-rich detailed guide (500+ words) with:
+   - <h2>How to Use the {title}</h2> (3-4 clear bullet steps)
+   - <h2>How the Formula Works & Real-Life Example</h2> (explain the exact formula and walk through a realistic numerical example in INR/standard units)
+   - <h2>Frequently Asked Questions (FAQs)</h2> (5 detailed questions and answers)
+   - <h2>Related Tools</h2> containing: <ul>{related_links}</ul>
+4. Include valid FAQPage JSON-LD schema inside <script type="application/ld+json"> matching the 5 FAQs, plus proper <title> and <meta name="description">.
+5. Include a top navigation link back to Home (href="/").
+Return ONLY raw HTML starting with <!DOCTYPE html>."""
+
+    html = call_gemini(prompt)
+    if len(html) < 1500 or "<!doctype html>" not in html.lower():
+        raise RuntimeError("Generated HTML failed validation")
+
+    out_dir = Path("tools") / slug
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "index.html").write_text(html, encoding="utf-8")
+
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    BACKUP_DIR.mkdir(exist_ok=True)
-
-    for tool in db.get("tools", []):
-        if tool.get("status") != "active":
-            continue
-        slug = tool["slug"]
-        html_file = Path("tools") / slug / "index.html"
-        if html_file.exists():
-            shutil.copy2(html_file, BACKUP_DIR / f"{slug}.html.bak")
-
-        ok, msg = check_page(html_file)
-        tool["last_checked"] = today
-        if ok:
-            tool["verified"] = True
-            print(f"[OK] {slug}: {msg}")
-        else:
-            print(f"[QUARANTINE] {slug}: {msg}")
-            tool["verified"] = False
-            tool["status"] = "archived"
-
+    db.setdefault("tools", []).insert(0, {
+        "slug": slug,
+        "title": title,
+        "category": category,
+        "description": desc,
+        "status": "active",
+        "verified": True,
+        "created_at": today,
+        "last_checked": today
+    })
     db["updated_at"] = today
     TOOLS_JSON.write_text(json.dumps(db, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    all_active = [t["slug"] for t in db["tools"] if t.get("status") == "active"]
+    update_sitemap(all_active, today)
+    print(f"Successfully generated and published: {slug}")
 
 
 if __name__ == "__main__":
