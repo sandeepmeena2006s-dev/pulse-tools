@@ -1,0 +1,28 @@
+{
+  "updated_at": "2026-12-11",
+  "tools": [
+    {
+      "slug": "compound-growth-rule72",
+      "title": "Compound Growth & Rule of 72 Calculator",
+      "description": "Calculate exact compound interest, future value, inflation-adjusted return, and years to double money.",
+      "category": "Finance",
+      "keywords": ["compound interest", "rule of 72", "investment doubling calculator", "sip growth"],
+      "countries": ["US", "IN", "GB", "CA", "AU"],
+      "created_at": "2026-12-11",
+      "last_checked": "2026-12-11",
+      "status": "active",
+      "verified": true,
+      "views": 1,
+      "i18n": {
+        "hi": {
+          "title": "चक्रवृद्धि ब्याज और रूल ऑफ़ 72 कैलकुलेटर",
+          "description": "निवेश दोगुना होने का समय, कुल ब्याज और महंगाई समायोजित रिटर्न तुरंत निकालें।"
+        },
+        "es": {
+          "title": "Calculadora de Interés Compuesto y Regla del 72",
+          "description": "Calcula el valor futuro, interés compuesto y años para duplicar tu inversión."
+        }
+      }
+    }
+  ]
+}
