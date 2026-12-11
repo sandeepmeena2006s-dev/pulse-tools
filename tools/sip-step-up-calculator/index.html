@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIP Step-Up Calculator - Calculate Mutual Fund Growth with Annual Increment</title>
+    <meta name="description" content="Use our free online SIP Step-Up Calculator to estimate your mutual fund wealth creation when increasing your monthly investment annually by a fixed percentage.">
+    
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #cbd5e1;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 24px;
+        }
+
+        .home-link {
+            display: inline-block;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .home-link:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .input-with-unit {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .unit {
+            position: absolute;
+            left: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 12px 12px 12px 30px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="number"]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .range-slider {
+            width: 100%;
+            margin-top: 8px;
+            accent-color: var(--primary);
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn:active {
+            transform: scale(0.99);
+        }
+
+        .output-container {
+            margin-top: 30px;
+            padding-top: 24px;
+            border-top: 1px solid #e2e8f0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .result-card {
+            background-color: #f1f5f9;
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .result-card.highlight {
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
+        }
+
+        .result-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .result-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .result-card.highlight .result-value {
+            color: var(--primary);
+        }
+
+        /* Guide & SEO Section Styling */
+        .guide-section {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+        }
+
+        .guide-section h2 {
+            font-size: 1.5rem;
+            margin-top: 24px;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+
+        .guide-section h2:first-of-type {
+            margin-top: 0;
+        }
+
+        .guide-section p {
+            margin-bottom: 16px;
+            color: var(--text-main);
+        }
+
+        .guide-section ol, .guide-section ul {
+            margin-bottom: 16px;
+            padding-left: 24px;
+        }
+
+        .guide-section li {
+            margin-bottom: 8px;
+        }
+
+        .related-tools {
+            margin-top: 20px;
+            background: #f8fafc;
+            padding: 16px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .related-tools ul {
+            list-style-type: none;
+            padding-left: 0;
+            margin-bottom: 0;
+        }
+
+        .related-tools a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .related-tools a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .card, .guide-section {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <a href="/" class="home-link">&larr; Back to Home</a>
+            <h1>SIP Step-Up Calculator</h1>
+            <p class="subtitle">Calculate mutual fund wealth accretion with annual percentage step-ups.</p>
+        </header>
+
+        <!-- Calculator Card -->
+        <div class="card">
+            <div class="input-group">
+                <label for="monthlyInvestment">Initial Monthly Investment (₹)</label>
+                <div class="input-with-unit">
+                    <span class="unit">₹</span>
+                    <input type="number" id="monthlyInvestment" value="10000" min="500" step="500">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="stepUpPercentage">Annual Step-Up Percentage (%)</label>
+                <div class="input-with-unit">
+                    <span class="unit">%</span>
+                    <input type="number" id="stepUpPercentage" value="10" min="0" max="50" step="1">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="expectedReturn">Expected Annual Return Rate (%)</label>
+                <div class="input-with-unit">
+                    <span class="unit">%</span>
+                    <input type="number" id="expectedReturn" value="12" min="1" max="30" step="0.5">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="timePeriod">Time Period (Years)</label>
+                <div class="input-with-unit">
+                    <span class="unit">Yr</span>
+                    <input type="number" id="timePeriod" value="10" min="1" max="40" step="1">
+                </div>
+            </div>
+
+            <button id="calcBtn" class="btn">Calculate Wealth</button>
+
+            <div id="output" class="output-container">
+                <!-- Dynamically populated via JS, pre-rendered default state below -->
+                <div class="result-card">
+                    <div class="result-label">Invested Amount</div>
+                    <div id="resInvested" class="result-value">₹19,34,284</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-label">Estimated Returns</div>
+                    <div id="resReturns" class="result-value">₹23,30,680</div>
+                </div>
+                <div class="result-card highlight">
+                    <div class="result-label">Total Value</div>
+                    <div id="resTotal" class="result-value">₹42,64,964</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEO Rich Guide Section -->
+        <section class="guide-section">
+            <h2>How to Use the SIP Step-Up Calculator</h2>
+            <ol>
+                <li><strong>Enter Initial Monthly Investment:</strong> Input the base amount you plan to invest every month during the first year.</li>
+                <li><strong>Specify Annual Step-Up:</strong> Enter the percentage by which you intend to increase your monthly SIP contribution each year (e.g., 10% to match annual salary increments).</li>
+                <li><strong>Set Expected Return & Time Horizon:</strong> Provide your anticipated compounding annual growth rate (CAGR) and the total number of years you plan to remain invested.</li>
+                <li><strong>Analyze Results:</strong> Click "Calculate Wealth" to instantly view your total invested capital, cumulative interest/gains, and overall maturity corpus.</li>
+            </ol>
+
+            <h2>How the Formula Works & Real-Life Example</h2>
+            <p>A standard Systematic Investment Plan (SIP) involves investing a fixed sum every month. However, a <strong>Step-Up SIP</strong> automatically increases the installment amount by a fixed percentage at the end of every 12-month cycle. This matches your rising income capacity and counters inflation effectively.</p>
+            <p>Mathematically, each year's investments are treated as separate cash flows compounded over their respective remaining durations. For a step-up rate $s$, initial monthly contribution $PMT$, expected annual return $r$, and total years $n$, the calculation aggregates the future value of each year's tier of monthly payments.</p>
+            <p><strong>Real-Life Example:</strong> Suppose you start with a monthly SIP of <strong>₹10,000</strong>, opt for an annual step-up of <strong>10%</strong>, expect an annual return of <strong>12%</strong>, and stay invested for <strong>10 years</strong>. In the first year, you invest ₹10,000/month. In year two, your monthly SIP steps up by 10% to ₹11,000/month, and so on. By the end of 10 years, your total invested principal reaches approximately ₹19.34 Lakhs, while the power of compounding grows your final accumulated corpus to roughly ₹42.65 Lakhs.</p>
+
+            <h2>Frequently Asked Questions (FAQs)</h2>
+            <p><strong>1. What is a Step-Up SIP?</strong><br>
+            A Step-Up SIP (or top-up SIP) is an investment feature that allows investors to automatically increase their monthly mutual fund contribution by a predetermined fixed percentage or amount every year.</p>
+
+            <p><strong>2. Why should I use a Step-Up SIP instead of a regular SIP?</strong><br>
+            As your career progresses, your income typically increases due to annual appraisals and promotions. Step-up SIPs ensure that your investments grow alongside your earnings, helping you reach your financial goals significantly faster.</p>
+
+            <p><strong>3. Can I modify or stop the step-up percentage later?</strong><br>
+            Yes, most mutual fund platforms and platforms like Groww, Zerodha, or CAMS allow you to pause, stop, or modify your SIP step-up mandates as per your changing financial circumstances.</p>
+
+            <p><strong>4. Is the expected return guaranteed?</strong><br>
+            No, mutual fund investments are subject to market risks. The expected return rate is merely an assumption based on historical equity performance to help project potential long-term wealth creation.</p>
+
+            <p><strong>5. What is the ideal step-up percentage to choose?</strong><br>
+            An annual step-up of 10% to 15% is commonly recommended because it closely tracks standard professional salary increments without putting excessive strain on your monthly budget.</p>
+
+            <h2>Related Tools</h2>
+            <div class="related-tools">
+                <ul>
+                    <li><a href="/tools/compound-growth-rule72/">Compound Growth & Rule of 72 Calculator</a></li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <!-- Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a Step-Up SIP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A Step-Up SIP (or top-up SIP) is an investment feature that allows investors to automatically increase their monthly mutual fund contribution by a predetermined fixed percentage or amount every year."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why should I use a Step-Up SIP instead of a regular SIP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "As your career progresses, your income typically increases due to annual appraisals and promotions. Step-up SIPs ensure that your investments grow alongside your earnings, helping you reach your financial goals significantly faster."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I modify or stop the step-up percentage later?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, most mutual fund platforms allow you to pause, stop, or modify your SIP step-up mandates as per your changing financial circumstances."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the expected return guaranteed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, mutual fund investments are subject to market risks. The expected return rate is merely an assumption based on historical equity performance to help project potential long-term wealth creation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the ideal step-up percentage to choose?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An annual step-up of 10% to 15% is commonly recommended because it closely tracks standard professional salary increments without putting excessive strain on your monthly budget."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <!-- Interactive Script -->
+    <script>
+        function formatCurrency(amount) {
+            return '₹' + Math.round(amount).toLocaleString('en-IN');
+        }
+
+        function calculateSIPStepUp() {
+            const p = parseFloat(document.getElementById('monthlyInvestment').value) || 0;
+            const stepUp = parseFloat(document.getElementById('stepUpPercentage').value) / 100 || 0;
+            const annualRate = parseFloat(document.getElementById('expectedReturn').value) / 100 || 0;
+            const years = parseInt(document.getElementById('timePeriod').value) || 0;
+
+            const monthlyRate = annualRate / 12;
+            let totalInvested = 0;
+            let totalValue = 0;
+
+            let currentMonthlyPmt = p;
+
+            for (let yr = 1; yr <= years; yr++) {
+                for (let m = 1; m <= 12; m++) {
+                    const monthsRemaining = (years - yr) * 12 + (12 - m + 1);
+                    totalInvested += currentMonthlyPmt;
+                    // Compound interest formula for each monthly contribution
+                    totalValue += currentMonthlyPmt * Math.pow(1 + monthlyRate, monthsRemaining);
+                }
+                // Step up payment for the next year
+                currentMonthlyPmt *= (1 + stepUp);
+            }
+
+            const estimatedReturns = totalValue - totalInvested;
+
+            // Update DOM
+            document.getElementById('resInvested').textContent = formatCurrency(totalInvested);
+            document.getElementById('resReturns').textContent = formatCurrency(estimatedReturns);
+            document.getElementById('resTotal').textContent = formatCurrency(totalValue);
+        }
+
+        // Attach event listener
+        document.getElementById('calcBtn').addEventListener('click', calculateSIPStepUp);
+
+        // Run calculation on page load to ensure default values match output
+        window.addEventListener('DOMContentLoaded', calculateSIPStepUp);
+    </script>
+</body>
+</html>

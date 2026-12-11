@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://example.pages.dev/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://example.pages.dev/about.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://example.pages.dev/privacy.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://example.pages.dev/terms.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://example.pages.dev/contact.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://example.pages.dev/tools/compound-growth-rule72/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://pulse-tools.sandeepmeena2006s.workers.dev/</loc><lastmod>2026-12-11</lastmod><priority>1.0</priority></url>
+  <url><loc>https://pulse-tools.sandeepmeena2006s.workers.dev/tools/sip-step-up-calculator/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://pulse-tools.sandeepmeena2006s.workers.dev/tools/compound-growth-rule72/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
 </urlset>

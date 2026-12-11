@@ -2,6 +2,16 @@
   "updated_at": "2026-12-11",
   "tools": [
     {
+      "slug": "sip-step-up-calculator",
+      "title": "SIP Step-Up Calculator",
+      "category": "Finance",
+      "description": "Calculate mutual fund wealth with annual SIP step-up percentage.",
+      "status": "active",
+      "verified": false,
+      "created_at": "2026-12-11",
+      "last_checked": "2026-12-11"
+    },
+    {
       "slug": "compound-growth-rule72",
       "title": "Compound Growth & Rule of 72 Calculator",
       "description": "Calculate exact compound interest, future value, inflation-adjusted return, and years to double money.",
