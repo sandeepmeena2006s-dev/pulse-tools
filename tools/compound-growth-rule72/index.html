@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="indigo" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compound Growth & Rule of 72 Calculator — PulseTools</title>
+  <meta name="description" content="Calculate compound interest, exact doubling years vs Rule of 72 estimate, and inflation-adjusted value instantly." />
+  <link rel="canonical" href="https://example.pages.dev/tools/compound-growth-rule72/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Compound Growth & Rule of 72 Calculator",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root { --primary: #4f46e5; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --border: #e2e8f0; }
+    [data-mode="dark"] { --bg: #0b1120; --card: #1e293b; --text: #f1f5f9; --muted: #94a3b8; --border: #334155; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    header, footer { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; }
+    footer { border-top: 1px solid var(--border); border-bottom: none; margin-top: 40px; text-align: center; color: var(--muted); }
+    .wrap { max-width: 860px; margin: 24px auto; padding: 0 20px; }
+    .nav { max-width: 860px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .nav a { color: var(--primary); font-weight: 800; text-decoration: none; font-size: 1.2rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+    h1 { font-size: 1.7rem; margin-bottom: 6px; }
+    .sub { color: var(--muted); margin-bottom: 18px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 5px; }
+    input, select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    button { padding: 10px 16px; border-radius: 8px; border: 1px solid var(--border); cursor: pointer; font: inherit; font-weight: 600; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .result-box { margin-top: 18px; padding: 16px; border-radius: 10px; background: color-mix(in srgb, var(--primary) 10%, transparent); border: 1px solid var(--primary); }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 10px; }
+    .metric { background: var(--card); padding: 12px; border-radius: 8px; border: 1px solid var(--border); }
+    .metric span { display: block; font-size: 0.8rem; color: var(--muted); }
+    .metric strong { font-size: 1.15rem; color: var(--primary); }
+    .error { color: #dc2626; font-weight: 600; margin-top: 10px; }
+    .related-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+    .related-list a { display: block; padding: 10px; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--text); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="/">← PulseTools</a>
+      <button type="button" id="themeBtn">Dark / Light</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h1>Compound Growth & Rule of 72 Calculator</h1>
+      <p class="sub">Compute exact future value, total compound gain, real inflation-adjusted wealth, and exact vs Rule of 72 doubling time.</p>
+
+      <div class="form-grid">
+        <div>
+          <label for="principal">Initial Amount (Principal)</label>
+          <input type="number" id="principal" value="10000" min="1" step="any" />
+        </div>
+        <div>
+          <label for="rate">Annual Return Rate (%)</label>
+          <input type="number" id="rate" value="12" min="0.1" max="100" step="any" />
+        </div>
+        <div>
+          <label for="years">Time Period (Years)</label>
+          <input type="number" id="years" value="10" min="1" max="100" step="1" />
+        </div>
+        <div>
+          <label for="inflation">Annual Inflation Rate (%)</label>
+          <input type="number" id="inflation" value="5" min="0" max="50" step="any" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-primary" id="calcBtn">Calculate Growth</button>
+        <button type="button" id="sampleBtn">Load Sample Preset</button>
+        <button type="button" id="copyBtn">Copy Summary</button>
+      </div>
+
+      <div id="errorBox" class="error" role="alert"></div>
+      <div id="output" class="result-box" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <h2>How the Formula Works</h2>
+      <p>Future Value uses standard annual compounding: <strong>FV = P × (1 + r)<sup>t</sup></strong>. Exact doubling years equal <strong>ln(2) / ln(1 + r)</strong>, compared side-by-side against the mental math shortcut <strong>72 / r</strong>.</p>
+    </section>
+
+    <section class="card">
+      <h2>Related Tools (Ranking Booster)</h2>
+      <div class="related-list" id="relatedTools">
+        <a href="/">Explore All Verified Tools</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="/about.html">About</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/contact.html">Contact</a></p>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    root.setAttribute("data-mode", localStorage.getItem("pt_mode") || "light");
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const next = root.getAttribute("data-mode") === "dark" ? "light" : "dark";
+      root.setAttribute("data-mode", next);
+      localStorage.setItem("pt_mode", next);
+    });
+
+    function runCalculation() {
+      const P = parseFloat(document.getElementById("principal").value);
+      const rPct = parseFloat(document.getElementById("rate").value);
+      const t = parseFloat(document.getElementById("years").value);
+      const infPct = parseFloat(document.getElementById("inflation").value || "0");
+      const errBox = document.getElementById("errorBox");
+      const out = document.getElementById("output");
+
+      if (!isFinite(P) || P <= 0 || !isFinite(rPct) || rPct <= 0 || !isFinite(t) || t <= 0 || !isFinite(infPct) || infPct < 0) {
+        errBox.textContent = "Please enter valid positive numbers for principal, return rate, and years.";
+        out.innerHTML = "";
+        return null;
+      }
+      errBox.textContent = "";
+
+      const r = rPct / 100;
+      const inf = infPct / 100;
+      const fv = P * Math.pow(1 + r, t);
+      const gain = fv - P;
+      const realFv = fv / Math.pow(1 + inf, t);
+      const rule72 = 72 / rPct;
+      const exactDouble = Math.log(2) / Math.log(1 + r);
+
+      const summary = `Principal: ${P.toFixed(2)} | Rate: ${rPct}% | Years: ${t} | Future Value: ${fv.toFixed(2)} | Real Value: ${realFv.toFixed(2)} | Exact Doubling: ${exactDouble.toFixed(2)} yrs`;
+      out.dataset.summary = summary;
+      out.innerHTML = `
+        <strong>Calculation Summary</strong>
+        <div class="metrics">
+          <div class="metric"><span>Future Value</span><strong>${fv.toLocaleString(undefined, { maximumFractionDigits: 2 })}</strong></div>
+          <div class="metric"><span>Total Interest Gain</span><strong>${gain.toLocaleString(undefined, { maximumFractionDigits: 2 })}</strong></div>
+          <div class="metric"><span>Inflation-Adjusted Value</span><strong>${realFv.toLocaleString(undefined, { maximumFractionDigits: 2 })}</strong></div>
+          <div class="metric"><span>Exact Doubling vs Rule of 72</span><strong>${exactDouble.toFixed(2)}y / ${rule72.toFixed(2)}y</strong></div>
+        </div>
+      `;
+      return { fv, gain, realFv, rule72, exactDouble };
+    }
+
+    document.getElementById("calcBtn").addEventListener("click", runCalculation);
+    document.getElementById("sampleBtn").addEventListener("click", () => {
+      document.getElementById("principal").value = 25000;
+      document.getElementById("rate").value = 14;
+      document.getElementById("years").value = 12;
+      document.getElementById("inflation").value = 5.5;
+      runCalculation();
+    });
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const text = document.getElementById("output").dataset.summary || "";
+      if (text && navigator.clipboard) {
+        await navigator.clipboard.writeText(text);
+        document.getElementById("copyBtn").textContent = "Copied!";
+        setTimeout(() => { document.getElementById("copyBtn").textContent = "Copy Summary"; }, 1500);
+      }
+    });
+
+    fetch("/data/tools.json").then(r => r.json()).then(data => {
+      const others = (data.tools || []).filter(t => t.slug !== "compound-growth-rule72" && t.status === "active").slice(0, 4);
+      if (others.length) {
+        document.getElementById("relatedTools").innerHTML = others.map(t =>
+          `<a href="/tools/${t.slug}/">${t.title}</a>`
+        ).join("");
+      }
+    }).catch(() => {});
+
+    runCalculation();
+  </script>
+</body>
+</html>
