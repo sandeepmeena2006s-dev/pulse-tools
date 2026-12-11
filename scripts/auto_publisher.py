@@ -11,9 +11,8 @@ SITEMAP_XML = Path("sitemap.xml")
 SITE_URL = "https://pulse-tools.sandeepmeena2006s.workers.dev"
 
 MODELS = [
-    "gemini-3.8-flash",
     "gemini-3.5-flash-lite",
-    "gemini-3.5-flash",
+    "gemini-3.8-flash",
     "gemini-3.0-flash",
 ]
 
@@ -29,32 +28,15 @@ TOPICS = [
 ]
 
 
-def discover_models() -> list[str]:
-    found = list(MODELS)
-    try:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models?key={GEMINI_API_KEY}"
-        with request.urlopen(url, timeout=30) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-        for m in data.get("models", []):
-            name = m.get("name", "").replace("models/", "")
-            methods = m.get("supportedGenerationMethods", [])
-            if "generateContent" in methods and "gemini" in name and "embedding" not in name:
-                if name not in found:
-                    found.append(name)
-    except Exception as e:
-        print(f"ListModels warning: {e}")
-    return found
-
-
 def call_gemini(prompt: str) -> str:
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.4, "maxOutputTokens": 8192},
+        "generationConfig": {"temperature": 0.4, "maxOutputTokens": 6000},
     }
     raw_data = json.dumps(payload).encode("utf-8")
     last_err = None
 
-    for model in discover_models():
+    for model in MODELS:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_API_KEY}"
         req = request.Request(
             url,
@@ -63,20 +45,17 @@ def call_gemini(prompt: str) -> str:
             method="POST",
         )
         try:
-            with request.urlopen(req, timeout=60) as resp:
+            with request.urlopen(req, timeout=120) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
             text = data["candidates"][0]["content"]["parts"][0]["text"]
             text = re.sub(r"^```html\s*", "", text.strip(), flags=re.IGNORECASE)
             text = re.sub(r"\s*```$", "", text.strip())
             print(f"Generated using model: {model}")
             return text.strip()
-        except error.HTTPError as e:
-            body = e.read().decode("utf-8", errors="ignore")
-            print(f"Model {model} returned HTTP {e.code}: {body[:200]}")
+        except Exception as e:
+            print(f"Model {model} failed: {e}")
             last_err = e
-            if e.code in (404, 400, 429):
-                continue
-            raise
+            continue
 
     raise RuntimeError(f"All Gemini models failed. Last error: {last_err}")
 
@@ -111,7 +90,7 @@ def main():
 
     prompt = f"""Create a complete, standalone, mobile-responsive single-file HTML5 web tool for "{title}" ({desc}).
 Requirements:
-1. Clean modern CSS inside <style>, dark/light friendly card UI, fast vanilla JS inside <script>.
+1. Clean modern CSS inside <style>, card UI, fast vanilla JS inside <script>.
 2. Interactive inputs, primary calculate button with id="calcBtn", and visible result container with id="output" that shows a clear pre-calculated default result on page load AND updates on button click.
 3. Below the calculator card, include an SEO-rich detailed guide (500+ words) with:
    - <h2>How to Use the {title}</h2> (3-4 clear bullet steps)
