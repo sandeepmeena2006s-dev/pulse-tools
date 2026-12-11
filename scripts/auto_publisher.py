@@ -3,12 +3,21 @@ import os
 import re
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib import request
+from urllib import error, request
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 TOOLS_JSON = Path("data/tools.json")
 SITEMAP_XML = Path("sitemap.xml")
 SITE_URL = "https://pulse-tools.sandeepmeena2006s.workers.dev"
+
+MODELS = [
+    "gemini-2.5-pro",
+    "gemini-2.5-flash",
+    "gemini-2.0-flash",
+    "gemini-2.0-flash-lite",
+    "gemini-1.5-flash-latest",
+    "gemini-1.5-flash",
+]
 
 TOPICS = [
     ("sip-step-up-calculator", "SIP Step-Up Calculator", "Finance", "Calculate mutual fund wealth with annual SIP step-up percentage."),
@@ -18,28 +27,43 @@ TOPICS = [
     ("youtube-thumbnail-downloader", "YouTube Thumbnail Preview & Link Generator", "Creator", "Generate HD and 4K thumbnail URLs from any YouTube video link."),
     ("gst-inclusive-exclusive-calculator", "GST Inclusive & Exclusive Calculator", "Finance", "Calculate CGST, SGST, and net amount instantly."),
     ("bmi-ideal-weight-calculator", "BMI & Ideal Body Weight Calculator", "Health", "Check Body Mass Index and healthy weight range."),
-    ("emi-prepayment-calculator", "Home Loan EMI & Prepayment Calculator", "Finance", "Calculate monthly EMI and interest saved via extra payments.")
+    ("emi-prepayment-calculator", "Home Loan EMI & Prepayment Calculator", "Finance", "Calculate monthly EMI and interest saved via extra payments."),
 ]
 
 
 def call_gemini(prompt: str) -> str:
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.4, "maxOutputTokens": 8192}
+        "generationConfig": {"temperature": 0.4, "maxOutputTokens": 8192},
     }
-    req = request.Request(
-        url,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST"
-    )
-    with request.urlopen(req, timeout=60) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-    text = data["candidates"][0]["content"]["parts"][0]["text"]
-    text = re.sub(r"^```html\s*", "", text.strip(), flags=re.IGNORECASE)
-    text = re.sub(r"\s*```$", "", text.strip())
-    return text.strip()
+    raw_data = json.dumps(payload).encode("utf-8")
+    last_err = None
+
+    for model in MODELS:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_API_KEY}"
+        req = request.Request(
+            url,
+            data=raw_data,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            with request.urlopen(req, timeout=60) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            text = data["candidates"][0]["content"]["parts"][0]["text"]
+            text = re.sub(r"^```html\s*", "", text.strip(), flags=re.IGNORECASE)
+            text = re.sub(r"\s*```$", "", text.strip())
+            print(f"Generated using model: {model}")
+            return text.strip()
+        except error.HTTPError as e:
+            body = e.read().decode("utf-8", errors="ignore")
+            print(f"Model {model} returned HTTP {e.code}: {body[:200]}")
+            last_err = e
+            if e.code in (404, 400):
+                continue
+            raise
+
+    raise RuntimeError(f"All Gemini models failed. Last error: {last_err}")
 
 
 def update_sitemap(slugs: list[str], today: str):
@@ -100,7 +124,7 @@ Return ONLY raw HTML starting with <!DOCTYPE html>."""
         "status": "active",
         "verified": True,
         "created_at": today,
-        "last_checked": today
+        "last_checked": today,
     })
     db["updated_at"] = today
     TOOLS_JSON.write_text(json.dumps(db, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
