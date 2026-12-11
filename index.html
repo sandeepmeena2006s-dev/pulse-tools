@@ -1,385 +1,141 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="indigo" data-mode="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PulseTools — Free Smart Calculators, Generators & Utility Tools</title>
-  <meta name="description" content="Fast, free, and accurate online calculators, generators, and utility tools updated weekly based on global trends." />
-  <link rel="canonical" href="https://example.pages.dev/" />
+  <meta name="google-site-verification" content="beeTBJHjrpqHp-EzRBNBZE-J9fDr5S23p5-PF0PCd5w" />
+  <title>Pulse Tools — Free Online Calculators & Smart Utilities</title>
+  <meta name="description" content="Fast, accurate, and free online calculators for finance, education, health, and everyday utility." />
   <style>
     :root {
-      --primary: #4f46e5;
-      --primary-hover: #4338ca;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-    }
-    [data-theme="emerald"] { --primary: #059669; --primary-hover: #047857; }
-    [data-theme="amber"]   { --primary: #d97706; --primary-hover: #b45309; }
-    [data-theme="rose"]    { --primary: #e11d48; --primary-hover: #be123c; }
-    [data-mode="dark"] {
-      --bg: #0b1120;
+      --bg: #0f172a;
       --card: #1e293b;
-      --text: #f1f5f9;
+      --text: #f8fafc;
       --muted: #94a3b8;
+      --accent: #38bdf8;
       --border: #334155;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      transition: background 0.2s, color 0.2s;
+      padding: 24px 16px;
     }
-    header {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 20px;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
-    .nav-wrap {
-      max-width: 1140px;
-      margin: auto;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .logo {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--primary);
-      text-decoration: none;
-    }
-    .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    select, button, input {
-      font: inherit;
-      border-radius: 8px;
+    .container { max-width: 960px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 36px; }
+    header h1 { font-size: 2rem; color: var(--accent); margin-bottom: 8px; }
+    header p { color: var(--muted); font-size: 1rem; }
+    .search-box {
+      width: 100%;
+      max-width: 480px;
+      margin: 20px auto 0;
+      display: block;
+      padding: 12px 16px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      padding: 7px 11px;
-    }
-    button { cursor: pointer; }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-      font-weight: 600;
-    }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .hero {
-      max-width: 1140px;
-      margin: 28px auto 16px;
-      padding: 0 20px;
-      text-align: center;
-    }
-    .hero h1 { font-size: clamp(1.6rem, 3vw, 2.3rem); margin-bottom: 8px; }
-    .hero p { color: var(--muted); max-width: 680px; margin: 0 auto 18px; }
-    .search-bar {
-      max-width: 640px;
-      margin: 0 auto 14px;
-      display: flex;
-      gap: 8px;
-    }
-    .search-bar input { flex: 1; padding: 12px 14px; font-size: 1rem; }
-    .cats {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-    .cat-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    .container { max-width: 1140px; margin: 0 auto; padding: 10px 20px 40px; }
-    .stats-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 1rem;
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
     }
-    .tool-card {
+    .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
+      border-radius: 14px;
+      padding: 20px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s ease, border-color 0.15s ease;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.15s, border-color 0.15s;
     }
-    .tool-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .card:hover { transform: translateY(-3px); border-color: var(--accent); }
     .badge {
       display: inline-block;
       font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--primary);
-      background: color-mix(in srgb, var(--primary) 12%, transparent);
-      padding: 3px 8px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-    .tool-card h2 { font-size: 1.1rem; margin-bottom: 6px; }
-    .tool-card p { font-size: 0.92rem; color: var(--muted); margin-bottom: 14px; }
-    .tool-link {
-      display: inline-block;
-      text-align: center;
-      text-decoration: none;
-      background: var(--primary);
-      color: #fff;
-      padding: 9px 12px;
-      border-radius: 8px;
       font-weight: 600;
-      font-size: 0.92rem;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      width: fit-content;
     }
-    .pagination {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 26px;
-      flex-wrap: wrap;
-    }
+    .card h2 { font-size: 1.15rem; margin-bottom: 8px; }
+    .card p { font-size: 0.9rem; color: var(--muted); }
     footer {
-      border-top: 1px solid var(--border);
-      background: var(--card);
-      padding: 24px 20px;
-      margin-top: 40px;
       text-align: center;
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.85rem;
     }
-    footer nav { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 8px; }
-    footer a { color: var(--primary); text-decoration: none; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="nav-wrap">
-      <a href="/" class="logo">PulseTools</a>
-      <div class="controls">
-        <select id="langSelect" aria-label="Language">
-          <option value="en">English</option>
-          <option value="hi">हिन्दी</option>
-          <option value="es">Español</option>
-        </select>
-        <select id="themeSelect" aria-label="Accent Color">
-          <option value="indigo">Indigo</option>
-          <option value="emerald">Emerald</option>
-          <option value="amber">Amber</option>
-          <option value="rose">Rose</option>
-        </select>
-        <button id="modeToggle" type="button">Dark / Light</button>
-      </div>
-    </div>
-  </header>
+  <div class="container">
+    <header>
+      <h1>Pulse Tools</h1>
+      <p>Fast, free, and accurate online calculators &amp; everyday digital utilities.</p>
+      <input type="text" id="searchInput" class="search-box" placeholder="Search calculators & tools..." />
+    </header>
 
-  <section class="hero">
-    <h1 id="heroTitle">Smart Online Tools, Calculators & Generators</h1>
-    <p id="heroSub">Instant, browser-based tools built for accuracy and speed. No signup required.</p>
-    <div class="search-bar">
-      <input type="search" id="searchInput" placeholder="Search any tool by exact name or keyword..." />
-    </div>
-    <div class="cats" id="catBar"></div>
-  </section>
+    <main id="toolsGrid" class="grid">
+      <p style="color: var(--muted);">Loading tools...</p>
+    </main>
 
-  <main class="container">
-    <div class="stats-bar">
-      <span id="resultCount">Loading tools...</span>
-      <span id="lastUpdated"></span>
-    </div>
-    <div class="grid" id="toolsGrid"></div>
-    <div class="pagination" id="pagination"></div>
-  </main>
-
-  <footer>
-    <nav>
-      <a href="/about.html">About</a>
-      <a href="/privacy.html">Privacy Policy</a>
-      <a href="/terms.html">Terms of Use</a>
-      <a href="/contact.html">Contact</a>
-      <a href="/sitemap.xml">Sitemap</a>
-    </nav>
-    <p>&copy; <span id="year"></span> PulseTools. All tools run locally in your browser.</p>
-  </footer>
+    <footer>
+      <p>&copy; 2026 Pulse Tools. All calculators are free to use.</p>
+    </footer>
+  </div>
 
   <script>
-    const UI_TEXT = {
-      en: {
-        heroTitle: "Smart Online Tools, Calculators & Generators",
-        heroSub: "Instant, browser-based tools built for accuracy and speed. No signup required.",
-        searchPh: "Search any tool by exact name or keyword...",
-        openBtn: "Open Tool"
-      },
-      hi: {
-        heroTitle: "स्मार्ट ऑनलाइन टूल्स, कैलकुलेटर और जनरेटर",
-        heroSub: "तेज़ और सटीक ब्राउज़र टूल्स — बिना किसी लॉगिन के तुरंत इस्तेमाल करें।",
-        searchPh: "किसी भी टूल का नाम या कीवर्ड खोजें...",
-        openBtn: "टूल खोलें"
-      },
-      es: {
-        heroTitle: "Herramientas, Calculadoras y Generadores Inteligentes",
-        heroSub: "Herramientas rápidas y precisas directamente en tu navegador.",
-        searchPh: "Buscar herramienta por nombre o palabra clave...",
-        openBtn: "Abrir herramienta"
-      }
-    };
-
     let allTools = [];
-    let activeCat = "All";
-    let currentPage = 1;
-    const PER_PAGE = 24;
 
-    const root = document.documentElement;
-    const savedTheme = localStorage.getItem("pt_theme") || "indigo";
-    const savedMode = localStorage.getItem("pt_mode") || "light";
-    const savedLang = localStorage.getItem("pt_lang") || "en";
-    root.setAttribute("data-theme", savedTheme);
-    root.setAttribute("data-mode", savedMode);
-    document.getElementById("themeSelect").value = savedTheme;
-    document.getElementById("langSelect").value = savedLang;
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    document.getElementById("themeSelect").addEventListener("change", (e) => {
-      root.setAttribute("data-theme", e.target.value);
-      localStorage.setItem("pt_theme", e.target.value);
-    });
-    document.getElementById("modeToggle").addEventListener("click", () => {
-      const next = root.getAttribute("data-mode") === "dark" ? "light" : "dark";
-      root.setAttribute("data-mode", next);
-      localStorage.setItem("pt_mode", next);
-    });
-    document.getElementById("langSelect").addEventListener("change", (e) => {
-      localStorage.setItem("pt_lang", e.target.value);
-      applyLang();
-      render();
-    });
-
-    function applyLang() {
-      const lang = localStorage.getItem("pt_lang") || "en";
-      const t = UI_TEXT[lang] || UI_TEXT.en;
-      document.getElementById("heroTitle").textContent = t.heroTitle;
-      document.getElementById("heroSub").textContent = t.heroSub;
-      document.getElementById("searchInput").placeholder = t.searchPh;
+    function renderTools(list) {
+      const grid = document.getElementById('toolsGrid');
+      if (!list.length) {
+        grid.innerHTML = '<p style="color: var(--muted);">No matching tools found.</p>';
+        return;
+      }
+      grid.innerHTML = list.map(t => `
+        <a class="card" href="/tools/${t.slug}/">
+          <div>
+            <span class="badge">${t.category || 'Tool'}</span>
+            <h2>${t.title}</h2>
+            <p>${t.description || ''}</p>
+          </div>
+        </a>
+      `).join('');
     }
 
-    function scoreToolForSearch(tool, q) {
-      if (!q) return (tool.views || 0) * 0.01 + (tool.verified ? 5 : 0);
-      const title = (tool.title || "").toLowerCase();
-      const slug = (tool.slug || "").toLowerCase();
-      const desc = (tool.description || "").toLowerCase();
-      const tags = (tool.keywords || []).join(" ").toLowerCase();
-      if (title === q || slug === q) return 1000;
-      if (title.startsWith(q)) return 600;
-      if (title.includes(q)) return 350;
-      if (tags.includes(q)) return 200;
-      if (desc.includes(q)) return 100;
-      return 0;
-    }
-
-    function renderCategories() {
-      const cats = ["All", ...new Set(allTools.map(t => t.category).filter(Boolean))];
-      const bar = document.getElementById("catBar");
-      bar.innerHTML = cats.map(c =>
-        `<button type="button" class="cat-btn ${c === activeCat ? "active" : ""}" data-cat="${c}">${c}</button>`
-      ).join("");
-      bar.querySelectorAll("button").forEach(btn => {
-        btn.addEventListener("click", () => {
-          activeCat = btn.dataset.cat;
-          currentPage = 1;
-          renderCategories();
-          render();
-        });
+    fetch('/data/tools.json')
+      .then(r => r.json())
+      .then(data => {
+        allTools = (data.tools || []).filter(t => t.status === 'active');
+        renderTools(allTools);
+      })
+      .catch(() => {
+        document.getElementById('toolsGrid').innerHTML =
+          '<a class="card" href="/tools/sip-step-up-calculator/"><span class="badge">Finance</span><h2>SIP Step-Up Calculator</h2><p>Calculate mutual fund wealth with annual SIP step-up percentage.</p></a>';
       });
-    }
 
-    function render() {
-      const lang = localStorage.getItem("pt_lang") || "en";
-      const t = UI_TEXT[lang] || UI_TEXT.en;
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-
-      let filtered = allTools
-        .filter(item => item.status !== "archived")
-        .filter(item => activeCat === "All" || item.category === activeCat)
-        .map(item => ({ item, score: scoreToolForSearch(item, q) }))
-        .filter(entry => !q || entry.score > 0);
-
-      if (q) {
-        filtered.sort((a, b) => b.score - a.score);
-      }
-
-      const total = filtered.length;
-      const totalPages = Math.max(1, Math.ceil(total / PER_PAGE));
-      if (currentPage > totalPages) currentPage = 1;
-      const slice = filtered.slice((currentPage - 1) * PER_PAGE, currentPage * PER_PAGE);
-
-      document.getElementById("resultCount").textContent = `Showing ${slice.length} of ${total} verified tools`;
-      const grid = document.getElementById("toolsGrid");
-      grid.innerHTML = slice.map(({ item }) => {
-        const localizedTitle = (item.i18n && item.i18n[lang] && item.i18n[lang].title) || item.title;
-        const localizedDesc = (item.i18n && item.i18n[lang] && item.i18n[lang].description) || item.description;
-        return `
-          <article class="tool-card">
-            <div>
-              <span class="badge">${item.category}</span>
-              <h2>${localizedTitle}</h2>
-              <p>${localizedDesc}</p>
-            </div>
-            <a class="tool-link" href="/tools/${item.slug}/">${t.openBtn}</a>
-          </article>
-        `;
-      }).join("");
-
-      const pag = document.getElementById("pagination");
-      pag.innerHTML = "";
-      if (totalPages > 1) {
-        for (let p = 1; p <= totalPages; p++) {
-          const btn = document.createElement("button");
-          btn.textContent = p;
-          if (p === currentPage) btn.className = "btn-primary";
-          btn.addEventListener("click", () => { currentPage = p; render(); window.scrollTo(0, 0); });
-          pag.appendChild(btn);
-        }
-      }
-    }
-
-    document.getElementById("searchInput").addEventListener("input", () => {
-      currentPage = 1;
-      render();
+    document.getElementById('searchInput').addEventListener('input', e => {
+      const q = e.target.value.toLowerCase().trim();
+      renderTools(allTools.filter(t =>
+        t.title.toLowerCase().includes(q) ||
+        (t.description || '').toLowerCase().includes(q) ||
+        (t.category || '').toLowerCase().includes(q)
+      ));
     });
-
-    async function init() {
-      applyLang();
-      try {
-        const res = await fetch("/data/tools.json", { cache: "no-cache" });
-        const data = await res.json();
-        allTools = data.tools || [];
-        if (data.updated_at) {
-          document.getElementById("lastUpdated").textContent = `Updated: ${data.updated_at}`;
-        }
-        renderCategories();
-        render();
-      } catch (err) {
-        document.getElementById("resultCount").textContent = "Unable to load tools index.";
-      }
-    }
-    init();
   </script>
 </body>
 </html>
