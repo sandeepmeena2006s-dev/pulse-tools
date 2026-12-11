@@ -13,9 +13,8 @@ SITE_URL = "https://pulse-tools.sandeepmeena2006s.workers.dev"
 MODELS = [
     "gemini-3.8-flash",
     "gemini-3.5-flash-lite",
+    "gemini-3.5-flash",
     "gemini-3.0-flash",
-    "gemini-2.5-flash",
-]
 ]
 
 TOPICS = [
@@ -30,6 +29,23 @@ TOPICS = [
 ]
 
 
+def discover_models() -> list[str]:
+    found = list(MODELS)
+    try:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models?key={GEMINI_API_KEY}"
+        with request.urlopen(url, timeout=30) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        for m in data.get("models", []):
+            name = m.get("name", "").replace("models/", "")
+            methods = m.get("supportedGenerationMethods", [])
+            if "generateContent" in methods and "gemini" in name and "embedding" not in name:
+                if name not in found:
+                    found.append(name)
+    except Exception as e:
+        print(f"ListModels warning: {e}")
+    return found
+
+
 def call_gemini(prompt: str) -> str:
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
@@ -38,7 +54,7 @@ def call_gemini(prompt: str) -> str:
     raw_data = json.dumps(payload).encode("utf-8")
     last_err = None
 
-    for model in MODELS:
+    for model in discover_models():
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_API_KEY}"
         req = request.Request(
             url,
@@ -58,7 +74,7 @@ def call_gemini(prompt: str) -> str:
             body = e.read().decode("utf-8", errors="ignore")
             print(f"Model {model} returned HTTP {e.code}: {body[:200]}")
             last_err = e
-            if e.code in (404, 400):
+            if e.code in (404, 400, 429):
                 continue
             raise
 
