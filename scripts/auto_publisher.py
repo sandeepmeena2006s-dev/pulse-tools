@@ -1,9 +1,11 @@
 import json
 import os
 import re
+import time
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib import error, request
+from urllib import request
+from urllib.error import HTTPError, URLError
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 TOOLS_JSON = Path("data/tools.json")
@@ -13,8 +15,10 @@ SITE_URL = "https://pulse-tools.sandeepmeena2006s.workers.dev"
 MODELS = [
     "gemini-3.5-flash-lite",
     "gemini-3.8-flash",
-    "gemini-3.0-flash",
 ]
+
+RETRYABLE_CODES = {429, 500, 502, 503, 504}
+EXCLUDED_KEYWORDS = ("tts", "image", "audio", "robotics", "embedding", "vision")
 
 TOPICS = [
     ("sip-step-up-calculator", "SIP Step-Up Calculator", "Finance", "Calculate mutual fund wealth with annual SIP step-up percentage."),
@@ -28,36 +32,124 @@ TOPICS = [
 ]
 
 
+def get_available_models() -> list[str]:
+    """Fetch text-generation Gemini models supported by the current API key."""
+    url = (
+        "https://generativelanguage.googleapis.com/v1beta/models"
+        f"?key={GEMINI_API_KEY}&pageSize=1000"
+    )
+    try:
+        req = request.Request(url, method="GET")
+        with request.urlopen(req, timeout=30) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+
+        available = []
+        for model in data.get("models", []):
+            name = model.get("name", "").replace("models/", "")
+            methods = model.get("supportedGenerationMethods", [])
+            if (
+                name.startswith("gemini-")
+                and "generateContent" in methods
+                and not any(k in name.lower() for k in EXCLUDED_KEYWORDS)
+            ):
+                available.append(name)
+
+        ordered = [m for m in MODELS if m in available] + [
+            m for m in available if m not in MODELS
+        ]
+        return ordered or MODELS
+    except Exception as e:
+        print(f"Model discovery failed: {e}")
+        return MODELS
+
+
 def call_gemini(prompt: str) -> str:
+    if not GEMINI_API_KEY:
+        raise RuntimeError("GEMINI_API_KEY is missing")
+
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.4, "maxOutputTokens": 6000},
+        "generationConfig": {
+            "temperature": 0.3,
+            "maxOutputTokens": 8192,
+        },
     }
+
     raw_data = json.dumps(payload).encode("utf-8")
-    last_err = None
+    models = get_available_models()
+    errors = []
 
-    for model in MODELS:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_API_KEY}"
-        req = request.Request(
-            url,
-            data=raw_data,
-            headers={"Content-Type": "application/json"},
-            method="POST",
+    for model in models:
+        url = (
+            "https://generativelanguage.googleapis.com/v1beta/"
+            f"models/{model}:generateContent"
         )
-        try:
-            with request.urlopen(req, timeout=120) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-            text = data["candidates"][0]["content"]["parts"][0]["text"]
-            text = re.sub(r"^```html\s*", "", text.strip(), flags=re.IGNORECASE)
-            text = re.sub(r"\s*```$", "", text.strip())
-            print(f"Generated using model: {model}")
-            return text.strip()
-        except Exception as e:
-            print(f"Model {model} failed: {e}")
-            last_err = e
-            continue
+        print(f"Trying Gemini model: {model}")
 
-    raise RuntimeError(f"All Gemini models failed. Last error: {last_err}")
+        for attempt in range(3):
+            req = request.Request(
+                url,
+                data=raw_data,
+                headers={
+                    "Content-Type": "application/json",
+                    "x-goog-api-key": GEMINI_API_KEY,
+                },
+                method="POST",
+            )
+
+            try:
+                with request.urlopen(req, timeout=180) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+
+                candidates = data.get("candidates", [])
+                if not candidates:
+                    raise RuntimeError(
+                        f"{model}: No candidates returned: {json.dumps(data)[:500]}"
+                    )
+
+                parts = candidates[0].get("content", {}).get("parts", [])
+                text = "".join(
+                    p.get("text", "") for p in parts if "text" in p
+                ).strip()
+
+                if not text:
+                    raise RuntimeError(f"{model}: Empty response")
+
+                text = re.sub(r"^```(?:html)?\s*", "", text, flags=re.IGNORECASE)
+                text = re.sub(r"\s*```$", "", text)
+
+                print(f"SUCCESS: Generated using {model}")
+                return text.strip()
+
+            except HTTPError as e:
+                body = e.read().decode("utf-8", errors="replace")
+                message = f"{model}: HTTP {e.code}: {body[:400]}"
+                print(message)
+                errors.append(message)
+
+                if e.code in RETRYABLE_CODES and attempt < 2:
+                    wait = 3 * (attempt + 1)
+                    print(f"Retrying in {wait} seconds...")
+                    time.sleep(wait)
+                    continue
+                break
+
+            except (URLError, TimeoutError) as e:
+                message = f"{model}: Network/timeout error: {e}"
+                print(message)
+                errors.append(message)
+                if attempt < 2:
+                    time.sleep(3 * (attempt + 1))
+                    continue
+                break
+
+            except Exception as e:
+                message = f"{model}: {e}"
+                print(message)
+                errors.append(message)
+                break
+
+    raise RuntimeError("All Gemini models failed.\n" + "\n".join(errors[-10:]))
 
 
 def update_sitemap(slugs: list[str], today: str):
@@ -65,15 +157,19 @@ def update_sitemap(slugs: list[str], today: str):
         f"  <url><loc>{SITE_URL}/</loc><lastmod>{today}</lastmod><priority>1.0</priority></url>"
     ]
     for s in slugs:
-        urls.append(f"  <url><loc>{SITE_URL}/tools/{s}/</loc><lastmod>{today}</lastmod><priority>0.8</priority></url>")
-    xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n"
+        urls.append(
+            f"  <url><loc>{SITE_URL}/tools/{s}/</loc><lastmod>{today}</lastmod><priority>0.8</priority></url>"
+        )
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(urls)
+        + "\n</urlset>\n"
+    )
     SITEMAP_XML.write_text(xml, encoding="utf-8")
 
 
 def main():
-    if not GEMINI_API_KEY:
-        raise RuntimeError("GEMINI_API_KEY is missing")
-
     db = json.loads(TOOLS_JSON.read_text(encoding="utf-8")) if TOOLS_JSON.exists() else {"tools": []}
     existing_slugs = {t["slug"] for t in db.get("tools", [])}
 
@@ -102,7 +198,7 @@ Requirements:
 Return ONLY raw HTML starting with <!DOCTYPE html>."""
 
     html = call_gemini(prompt)
-    if len(html) < 1500 or "<!doctype html>" not in html.lower():
+    if len(html) < 1500 or "<!doctype html>" not in html.lower() or "</html>" not in html.lower():
         raise RuntimeError("Generated HTML failed validation")
 
     out_dir = Path("tools") / slug
@@ -116,7 +212,7 @@ Return ONLY raw HTML starting with <!DOCTYPE html>."""
         "category": category,
         "description": desc,
         "status": "active",
-        "verified": True,
+        "verified": False,
         "created_at": today,
         "last_checked": today,
     })
