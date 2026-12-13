@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CGPA to Percentage Calculator - Convert 10-Point & 4-Point Scales Instantly</title>
+    <meta name="description" content="Free online CGPA to Percentage calculator. Accurately convert 10-point and 4-point CGPA into exact percentage marks with instant results, formulas, and conversion guides.">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #cbd5e1;
+            --output-bg: #f0fdf4;
+            --output-border: #bbf7d0;
+            --output-text: #166534;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        nav {
+            margin-bottom: 20px;
+        }
+
+        nav a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        select, input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        select:focus, input[type="number"]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            width: 100%;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .output-container {
+            margin-top: 24px;
+            background-color: var(--output-bg);
+            border: 1px solid var(--output-border);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .output-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--output-text);
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .output-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--output-text);
+        }
+
+        /* SEO Guide Styling */
+        .guide-section {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            padding: 30px;
+        }
+
+        .guide-section h2 {
+            font-size: 1.4rem;
+            margin-top: 24px;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+
+        .guide-section h2:first-child {
+            margin-top: 0;
+        }
+
+        .guide-section p {
+            margin-bottom: 14px;
+            color: #334155;
+        }
+
+        .guide-section ul, .guide-section ol {
+            margin-bottom: 16px;
+            padding-left: 24px;
+            color: #334155;
+        }
+
+        .guide-section li {
+            margin-bottom: 6px;
+        }
+
+        .faq-item {
+            margin-bottom: 16px;
+        }
+
+        .faq-item h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            .card, .guide-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <nav>
+            <a href="/">← Back to Home</a>
+        </nav>
+
+        <!-- Calculator Card -->
+        <div class="card">
+            <h1>CGPA to Percentage Calculator</h1>
+            <p class="subtitle">Quickly convert your 10-point or 4-point Cumulative Grade Point Average into exact percentage equivalents.</p>
+
+            <div class="form-group">
+                <label for="scaleSelect">Select Grading Scale</label>
+                <select id="scaleSelect">
+                    <option value="10">10-Point Scale (Standard / CBSE / University)</option>
+                    <option value="4">4-Point Scale (GPA / US System)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="cgpaInput" id="cgpaLabel">Enter CGPA (0 - 10)</label>
+                <input type="number" id="cgpaInput" step="0.01" min="0" max="10" value="8.5">
+            </div>
+
+            <button class="btn" id="calcBtn">Calculate Percentage</button>
+
+            <div class="output-container" id="output">
+                <div class="output-title">Estimated Percentage</div>
+                <div class="output-value" id="resultValue">80.75%</div>
+            </div>
+        </div>
+
+        <!-- SEO Guide Section -->
+        <div class="guide-section">
+            <h2>How to Use the CGPA to Percentage Calculator</h2>
+            <ol>
+                <li><strong>Select your grading scale:</strong> Choose between the standard 10-point scale (commonly used in India, parts of Europe, etc.) or the 4-point GPA scale (standard in US and international institutions).</li>
+                <li><strong>Enter your score:</strong> Type your exact Cumulative Grade Point Average (CGPA) into the input box based on your selected scale.</li>
+                <li><strong>Click compute:</strong> Hit the "Calculate Percentage" button to instantly process your input.</li>
+                <li><strong>View results:</strong> The exact percentage conversion will dynamically display on your screen.</li>
+            </ol>
+
+            <h2>How the Formula Works & Real-Life Example</h2>
+            <p>Different educational boards and institutions use slightly varying conventions to convert academic index scores into percentage marks. However, standard mathematical baselines are universally recognized:</p>
+            <ul>
+                <li><strong>For 10-Point Scales:</strong> The most widely accepted formula multiplies your CGPA by 9.5 (often mandated by AICTE/CBSE guidelines). Alternatively, some universities simply multiply by 10. <br><em>Formula: Percentage = CGPA × 9.5</em></li>
+                <li><strong>For 4-Point Scales:</strong> Typically follows a proportional translation or standard WES conversion guidelines where a 4.0 equals 100%. <br><em>Formula: Percentage = (CGPA ÷ 4) × 100</em></li>
+            </ul>
+            <p><strong>Real-Life Numerical Example:</strong> Imagine a university student scores a CGPA of <strong>8.5</strong> on a 10-point system. Applying the standard conversion rule ($8.5 \times 9.5$), the calculator yields an equivalent mark of <strong>80.75%</strong>. If applying this across professional applications—such as calculating eligibility thresholds for corporate placements or higher education tests—this clear, standardized conversion ensures accurate representation of academic performance.</p>
+
+            <h2>Frequently Asked Questions (FAQs)</h2>
+            
+            <div class="faq-item">
+                <h3>1. Is multiplying CGPA by 9.5 universally accepted?</h3>
+                <p>While multiplying by 9.5 is the standard guideline recommended by major boards like CBSE and AICTE, certain autonomous universities apply a multiplier of 10. Always cross-verify your specific institution's handbook.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>2. How do I convert a 4.0 GPA to a percentage?</h3>
+                <p>A 4.0 scale GPA can be converted directly into a percentage by taking your GPA value, dividing it by 4, and multiplying by 100 (e.g., a 3.5 GPA translates to 87.5%).</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>3. Can I use this calculator for cumulative semesters or single semesters?</h3>
+                <p>Yes, the math remains identical whether you are converting a single Semester Grade Point Average (SGPA) or your overall cumulative CGPA.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>4. Why do employers ask for percentage instead of CGPA?</h3>
+                <p>Percentages offer a granular, uniform metric across various institutions that might otherwise utilize differing GPA scales, making candidate screening simpler.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>5. Is this conversion tool free to use?</h3>
+                <p>Yes, this calculator is completely free, runs instantly in your browser, and requires no downloads or registration.</p>
+            </div>
+
+            <h2>Related Tools</h2>
+            <ul>
+                <li><a href="/tools/sip-step-up-calculator/">SIP Step-Up Calculator</a></li>
+                <li><a href="/tools/compound-growth-rule72/">Compound Growth & Rule of 72 Calculator</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- JSON-LD FAQ Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is multiplying CGPA by 9.5 universally accepted?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "While multiplying by 9.5 is the standard guideline recommended by major boards like CBSE and AICTE, certain autonomous universities apply a multiplier of 10. Always cross-verify your specific institution's handbook."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I convert a 4.0 GPA to a percentage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A 4.0 scale GPA can be converted directly into a percentage by taking your GPA value, dividing it by 4, and multiplying by 100 (e.g., a 3.5 GPA translates to 87.5%)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use this calculator for cumulative semesters or single semesters?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, the math remains identical whether you are converting a single Semester Grade Point Average (SGPA) or your overall cumulative CGPA."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do employers ask for percentage instead of CGPA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Percentages offer a granular, uniform metric across various institutions that might otherwise utilize differing GPA scales, making candidate screening simpler."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this conversion tool free to use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, this calculator is completely free, runs instantly in your browser, and requires no downloads or registration."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const scaleSelect = document.getElementById('scaleSelect');
+            const cgpaInput = document.getElementById('cgpaInput');
+            const cgpaLabel = document.getElementById('cgpaLabel');
+            const calcBtn = document.getElementById('calcBtn');
+            const resultValue = document.getElementById('resultValue');
+
+            // Handle Scale Change updates
+            scaleSelect.addEventListener('change', () => {
+                const scale = scaleSelect.value;
+                if (scale === '10') {
+                    cgpaInput.max = '10';
+                    cgpaInput.value = '8.5';
+                    cgpaLabel.textContent = 'Enter CGPA (0 - 10)';
+                } else {
+                    cgpaInput.max = '4';
+                    cgpaInput.value = '3.5';
+                    cgpaLabel.textContent = 'Enter GPA (0 - 4)';
+                }
+                calculatePercentage();
+            });
+
+            function calculatePercentage() {
+                const scale = parseFloat(scaleSelect.value);
+                let cgpa = parseFloat(cgpaInput.value);
+
+                if (isNaN(cgpa)) {
+                    resultValue.textContent = 'Please enter a valid number';
+                    return;
+                }
+
+                // Validation bounds
+                if (cgpa < 0) cgpa = 0;
+                if (cgpa > scale) cgpa = scale;
+
+                let percentage = 0;
+                if (scale === 10) {
+                    // Standard 9.5 multiplier formula
+                    percentage = cgpa * 9.5;
+                } else {
+                    // Standard 4-point proportional formula
+                    percentage = (cgpa / 4) * 100;
+                }
+
+                resultValue.textContent = percentage.toFixed(2) + '%';
+            }
+
+            // Event listener for button click
+            calcBtn.addEventListener('click', calculatePercentage);
+
+            // Real-time calculation on input change for smooth UI
+            cgpaInput.addEventListener('input', calculatePercentage);
+
+            // Execute initial pre-calculated default load
+            calculatePercentage();
+        });
+    </script>
+</body>
+</html>

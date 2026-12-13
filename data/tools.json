@@ -1,6 +1,16 @@
 {
-  "updated_at": "2026-12-11",
+  "updated_at": "2026-12-13",
   "tools": [
+    {
+      "slug": "cgpa-to-percentage-calculator",
+      "title": "CGPA to Percentage Calculator",
+      "category": "Education",
+      "description": "Convert 10-point and 4-point CGPA into exact percentage marks.",
+      "status": "active",
+      "verified": false,
+      "created_at": "2026-12-13",
+      "last_checked": "2026-12-13"
+    },
     {
       "slug": "sip-step-up-calculator",
       "title": "SIP Step-Up Calculator",
