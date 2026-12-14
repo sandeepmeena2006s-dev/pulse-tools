@@ -5,6 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Government Exam Age Limit Calculator - Calculate Exact Age for UPSC, SSC, Banking</title>
     <meta name="description" content="Calculate your exact age in years, months, and days for government exams like UPSC, SSC, and Banking based on any specific cutoff date with our free online age calculator.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Government Exam Age Limit Calculator",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    }
+    </script>
     <style>
         :root {
             --primary: #2563eb;
@@ -281,6 +291,7 @@
 
             <div class="btn-container">
                 <button id="calcBtn">Calculate Exact Age</button>
+                <button id="shareBtn" type="button" style="width:100%;margin-top:8px;background:#fff;color:#2563eb;border:1px solid #cbd5e1;padding:12px 20px;font:inherit;font-weight:600;border-radius:8px;cursor:pointer">Copy shareable result link</button>
             </div>
 
             <div id="output">
@@ -419,8 +430,9 @@
         const calcBtn = document.getElementById('calcBtn');
         const outputDiv = document.getElementById('output');
 
-        dobInput.value = formatDateToInput(defaultDob);
-        cutoffInput.value = formatDateToInput(today);
+        const dateParams = new URLSearchParams(location.search);
+        dobInput.value = dateParams.get('dob') || formatDateToInput(defaultDob);
+        cutoffInput.value = dateParams.get('cutoff') || formatDateToInput(today);
 
         function calculateAge(dobStr, cutoffStr) {
             const dob = new Date(dobStr);
@@ -460,6 +472,8 @@
         }
 
         function displayResult() {
+            const shareParams = new URLSearchParams({ dob: dobInput.value, cutoff: cutoffInput.value });
+            history.replaceState(null, '', `${location.pathname}?${shareParams.toString()}`);
             const result = calculateAge(dobInput.value, cutoffInput.value);
 
             if (result.error) {
@@ -482,6 +496,21 @@
 
         // Attach event listener
         calcBtn.addEventListener('click', displayResult);
+        document.getElementById('shareBtn').addEventListener('click', () => {
+            displayResult();
+            if (!navigator.clipboard?.writeText) {
+                document.getElementById('shareBtn').textContent = 'Copy the link from your address bar';
+                return;
+            }
+            navigator.clipboard.writeText(location.href)
+                .then(() => { document.getElementById('shareBtn').textContent = 'Link copied'; })
+                .catch(() => { document.getElementById('shareBtn').textContent = 'Copy the link from your address bar'; });
+        });
     </script>
+    <footer style="max-width:800px;margin:32px auto 0;padding:20px 0;border-top:1px solid #e2e8f0;color:#64748b;font-size:.88rem">
+        <nav aria-label="Legal and company links" style="display:flex;flex-wrap:wrap;gap:12px 18px">
+            <a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/disclaimer.html">Disclaimer</a>
+        </nav>
+    </footer>
 </body>
 </html>

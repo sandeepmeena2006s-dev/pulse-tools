@@ -7,7 +7,7 @@
       "category": "Utility",
       "description": "Calculate exact age in years, months, and days on a cutoff date.",
       "status": "active",
-      "verified": false,
+      "verified": true,
       "created_at": "2026-12-14",
       "last_checked": "2026-12-14"
     },
@@ -17,9 +17,9 @@
       "category": "Education",
       "description": "Convert 10-point and 4-point CGPA into exact percentage marks.",
       "status": "active",
-      "verified": false,
+      "verified": true,
       "created_at": "2026-12-13",
-      "last_checked": "2026-12-13"
+      "last_checked": "2026-12-14"
     },
     {
       "slug": "sip-step-up-calculator",
@@ -27,9 +27,9 @@
       "category": "Finance",
       "description": "Calculate mutual fund wealth with annual SIP step-up percentage.",
       "status": "active",
-      "verified": false,
+      "verified": true,
       "created_at": "2026-12-11",
-      "last_checked": "2026-12-11"
+      "last_checked": "2026-12-14"
     },
     {
       "slug": "compound-growth-rule72",
@@ -50,7 +50,7 @@
         "AU"
       ],
       "created_at": "2026-12-11",
-      "last_checked": "2026-12-11",
+      "last_checked": "2026-12-14",
       "status": "active",
       "verified": true,
       "views": 1,
