@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Storage Converter - Decimal & Binary Calculator</title>
+    <meta name="description" content="Free online Data Storage Converter. Easily convert between decimal (MB, GB, TB) and binary (MiB, GiB, TiB) data units with instant calculations and a complete guide.">
+    
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #cbd5e1;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header, footer {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem;
+            text-align: center;
+        }
+
+        footer {
+            border-top: 1px solid var(--border-color);
+            border-bottom: none;
+            margin-top: auto;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .nav-links, .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            list-style: none;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+
+        .nav-links a, .footer-links a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover, .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 1.5rem 1rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        input[type="number"], select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            background: #fff;
+            color: var(--text-main);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        button {
+            flex: 1;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        #calcBtn {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        #calcBtn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        #shareBtn {
+            background-color: #e2e8f0;
+            color: var(--text-main);
+        }
+
+        #shareBtn:hover {
+            background-color: #cbd5e1;
+        }
+
+        .result-container {
+            margin-top: 1.5rem;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .result-container h3 {
+            font-size: 1.1rem;
+            color: #1e40af;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .result-item {
+            background: #ffffff;
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+            border: 1px solid #dbeafe;
+        }
+
+        .result-item span {
+            font-weight: 600;
+            color: var(--text-muted);
+            display: block;
+            font-size: 0.8rem;
+        }
+
+        article h2 {
+            font-size: 1.35rem;
+            margin: 1.5rem 0 0.75rem 0;
+            color: var(--text-main);
+        }
+
+        article p, article ul, article ol {
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        article ul, article ol {
+            padding-left: 1.5rem;
+        }
+
+        article li {
+            margin-bottom: 0.5rem;
+        }
+
+        .faq-item {
+            margin-bottom: 1rem;
+        }
+
+        .faq-item h3 {
+            font-size: 1.05rem;
+            color: var(--text-main);
+            margin-bottom: 0.25rem;
+        }
+
+        .related-tools ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .related-tools li {
+            margin-bottom: 0.5rem;
+        }
+
+        .related-tools a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .related-tools a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+            .btn-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Data Storage Converter",
+      "operatingSystem": "All",
+      "applicationCategory": "UtilitiesApplication",
+      "description": "Convert decimal and binary data-storage units (MB, GB, TB, MiB, GiB, TiB) instantly.",
+      "browser": "Requires JavaScript. Enabled in all modern browsers.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between GB and GiB?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GB (Gigabyte) follows the decimal system (1 GB = 1,000,000,000 bytes), commonly used by storage manufacturers. GiB (Gibibyte) follows the binary system (1 GiB = 1,073,741,824 bytes), used by operating systems like Windows."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my 1TB hard drive show less capacity in Windows?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Manufacturers measure storage in decimal (1 TB = 1,000 GB), while Windows reports capacity using binary units (TiB). Thus, 1,000 GB divided by 1.074 yields roughly 931 GiB displayed as 931 GB."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I convert Megabytes to Gigabytes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In decimal units, divide the Megabyte value by 1,000 to get Gigabytes. In binary units, divide by 1,024."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are KB, MB, and GB always base-10?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Historically, KB, MB, and GB were loosely used for both base-10 and base-2. Today, IEC standards explicitly define KiB, MiB, and GiB for base-2, while KB, MB, and GB strictly denote base-10."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the Share button work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Share button generates a custom URL capturing your current input value and unit selections. You can copy this link and send it to load the exact same conversion state."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+
+    <header>
+        <span style="font-weight: bold; font-size: 1.1rem; color: var(--primary);">UtilityHub</span>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+        </ul>
+    </header>
+
+    <main>
+        <div class="card">
+            <h1>Data Storage Converter</h1>
+            <p class="subtitle">Convert seamlessly between decimal (SI) and binary (IEC) digital data storage units.</p>
+
+            <div class="form-group">
+                <label for="inputValue">Storage Value</label>
+                <input type="number" id="inputValue" value="500" min="0" step="any" placeholder="Enter value">
+            </div>
+
+            <div class="form-group">
+                <label for="inputUnit">Input Unit</label>
+                <select id="inputUnit">
+                    <option value="B">Bytes (B)</option>
+                    <option value="KB">Kilobytes (KB - Decimal)</option>
+                    <option value="MB" selected>Megabytes (MB - Decimal)</option>
+                    <option value="GB">Gigabytes (GB - Decimal)</option>
+                    <option value="TB">Terabytes (TB - Decimal)</option>
+                    <option value="KiB">Kibibytes (KiB - Binary)</option>
+                    <option value="MiB">Mebibytes (MiB - Binary)</option>
+                    <option value="GiB">Gibibytes (GiB - Binary)</option>
+                    <option value="TiB">Tebibytes (TiB - Binary)</option>
+                </select>
+            </div>
+
+            <div class="btn-container">
+                <button id="calcBtn">Convert Units</button>
+                <button id="shareBtn">Share State</button>
+            </div>
+
+            <div id="output" class="result-container">
+                <h3>Converted Storage Results</h3>
+                <div class="result-grid" id="resultGrid">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </div>
+
+        <article>
+            <h2>How to Use the Data Storage Converter</h2>
+            <ol>
+                <li><strong>Enter Value:</strong> Input the numeric value of the storage size you wish to convert.</li>
+                <li><strong>Select Unit:</strong> Choose the precise unit of your input value from the dropdown menu (e.g., MB, GB, GiB).</li>
+                <li><strong>Calculate:</strong> Click the "Convert Units" button to evaluate conversions across all standard formats.</li>
+                <li><strong>Share or Bookmark:</strong> Use the "Share State" button to generate a shareable URL containing your specific configuration.</li>
+            </ol>
+
+            <h2>How the Formula Works & Real-Life Example</h2>
+            <p>Data storage units operate on two distinct mathematical systems: <strong>Decimal (SI)</strong> and <strong>Binary (IEC)</strong>.</p>
+            <ul>
+                <li><strong>Decimal System:</strong> Powers of 1000 ($10^3$). 1 KB = 1,000 Bytes, 1 MB = 1,000 KB, 1 GB = 1,000 MB, and 1 TB = 1,000 GB.</li>
+                <li><strong>Binary System:</strong> Powers of 1024 ($2^{10}$). 1 KiB = 1,024 Bytes, 1 MiB = 1,024 KiB, 1 GiB = 1,024 MiB, and 1 TiB = 1,024 GiB.</li>
+            </ul>
+            <p><strong>Real-Life Numerical Example:</strong> Suppose you purchase a 500 GB external hard drive marketed using decimal units ($500 \times 10^9$ bytes = $500,000,000,000$ bytes). When plugged into a Windows computer that calculates capacity in GiB (binary units of $1,073,741,824$ bytes per GiB), the displayed capacity becomes:</p>
+            <p>$$ \frac{500,000,000,000 \text{ bytes}}{1,073,741,824 \text{ bytes/GiB}} \approx 465.66 \text{ GiB} $$</p>
+            <p>This explains why your operating system shows fewer Gigabytes than advertised on the hardware packaging!</p>
+
+            <h2>Frequently Asked Questions (FAQs)</h2>
+            <div class="faq-item">
+                <h3>What is the difference between GB and GiB?</h3>
+                <p>GB (Gigabyte) follows the decimal system (1 GB = 1,000,000,000 bytes), commonly used by storage manufacturers. GiB (Gibibyte) follows the binary system (1 GiB = 1,073,741,824 bytes), used by operating systems like Windows.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Why does my 1TB hard drive show less capacity in Windows?</h3>
+                <p>Manufacturers measure storage in decimal (1 TB = 1,000 GB), while Windows reports capacity using binary units (TiB). Thus, 1,000 GB divided by 1.074 yields roughly 931 GiB displayed as 931 GB.</p>
+            </div>
+            <div class="faq-item">
+                <h3>How do I convert Megabytes to Gigabytes?</h3>
+                <p>In decimal units, divide the Megabyte value by 1,000 to get Gigabytes. In binary units, divide by 1,024.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Are KB, MB, and GB always base-10?</h3>
+                <p>Historically, KB, MB, and GB were loosely used for both base-10 and base-2. Today, IEC standards explicitly define KiB, MiB, and GiB for base-2, while KB, MB, and GB strictly denote base-10.</p>
+            </div>
+            <div class="faq-item">
+                <h3>How does the Share button work?</h3>
+                <p>The Share button generates a custom URL capturing your current input value and unit selections. You can copy this link and send it to load the exact same conversion state.</p>
+            </div>
+
+            <h2>Related Tools</h2>
+            <div class="related-tools">
+                <ul>
+                    <li><a href="/tools/exam-age-limit-calculator/">Government Exam Age Limit Calculator</a></li>
+                    <li><a href="/tools/cgpa-to-percentage-calculator/">CGPA to Percentage Calculator</a></li>
+                    <li><a href="/tools/sip-step-up-calculator/">SIP Step-Up Calculator</a></li>
+                    <li><a href="/tools/compound-growth-rule72/">Compound Growth & Rule of 72 Calculator</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 UtilityHub. All rights reserved.</p>
+        <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+            <li><a href="/terms/">Terms</a></li>
+            <li><a href="/disclaimer/">Disclaimer</a></li>
+        </ul>
+    </footer>
+
+    <script>
+        const multipliers = {
+            'B': 1,
+            'KB': 1e3,
+            'MB': 1e6,
+            'GB': 1e9,
+            'TB': 1e12,
+            'KiB': 1024,
+            'MiB': 1024 ** 2,
+            'GiB': 1024 ** 3,
+            'TiB': 1024 ** 4
+        };
+
+        const unitLabels = {
+            'B': 'Bytes (B)',
+            'KB': 'Kilobytes (KB)',
+            'MB': 'Megabytes (MB)',
+            'GB': 'Gigabytes (GB)',
+            'TB': 'Terabytes (TB)',
+            'KiB': 'Kibibytes (KiB)',
+            'MiB': 'Mebibytes (MiB)',
+            'GiB': 'Gibibytes (GiB)',
+            'TiB': 'Tebibytes (TiB)'
+        };
+
+        function calculateStorage() {
+            const val = parseFloat(document.getElementById('inputValue').value);
+            const unit = document.getElementById('inputUnit').value;
+            const resultGrid = document.getElementById('resultGrid');
+
+            if (isNaN(val) || val < 0) {
+                resultGrid.innerHTML = '<div class="result-item" style="grid-column: span 2; color: #dc2626;">Please enter a valid positive number.</div>';
+                return;
+            }
+
+            // Convert input to absolute bytes first
+            const totalBytes = val * multipliers[unit];
+
+            let html = '';
+            for (const [key, mult] of Object.entries(multipliers)) {
+                const convertedVal = totalBytes / mult;
+                // Format nicely: use exponential if extremely large/small, otherwise fixed decimals
+                let displayVal;
+                if (convertedVal === 0) {
+                    displayVal = '0';
+                } else if (convertedVal >= 1e9 || convertedVal < 1e-4) {
+                    displayVal = convertedVal.toExponential(4);
+                } else if (convertedVal >= 100) {
+                    displayVal = convertedVal.toLocaleString(undefined, {maximumFractionDigits: 2});
+                } else {
+                    displayVal = convertedVal.toLocaleString(undefined, {maximumFractionDigits: 4});
+                }
+
+                html += `
+                    <div class="result-item">
+                        <span>${unitLabels[key]}</span>
+                        <strong>${displayVal}</strong>
+                    </div>
+                `;
+            }
+
+            resultGrid.innerHTML = html;
+        }
+
+        function handleShare() {
+            const val = document.getElementById('inputValue').value;
+            const unit = document.getElementById('inputUnit').value;
+            const params = new URLSearchParams({ val, unit });
+            const shareUrl = `${window.location.origin}${window.location.pathname}?${params.toString()}`;
+
+            navigator.clipboard.writeText(shareUrl).then(() => {
+                const shareBtn = document.getElementById('shareBtn');
+                const originalText = shareBtn.textContent;
+                shareBtn.textContent = 'Link Copied!';
+                setTimeout(() => {
+                    shareBtn.textContent = originalText;
+                }, 2000);
+            }).catch(err => {
+                alert('Failed to copy share link.');
+            });
+        }
+
+        function restoreFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            const val = params.get('val');
+            const unit = params.get('unit');
+
+            if (val !== null && !isNaN(parseFloat(val))) {
+                document.getElementById('inputValue').value = val;
+            }
+            if (unit !== null && multipliers[unit]) {
+                document.getElementById('inputUnit').value = unit;
+            }
+        }
+
+        // Event Listeners
+        document.getElementById('calcBtn').addEventListener('click', calculateStorage);
+        document.getElementById('shareBtn').addEventListener('click', handleShare);
+        
+        // Allow live typing execution or enter key
+        document.getElementById('inputValue').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') calculateStorage();
+        });
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', () => {
+            restoreFromUrl();
+            calculateStorage();
+        });
+    </script>
+</body>
+</html>
