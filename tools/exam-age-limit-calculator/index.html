@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government Exam Age Limit Calculator - Calculate Exact Age for UPSC, SSC, Banking</title>
+    <meta name="description" content="Calculate your exact age in years, months, and days for government exams like UPSC, SSC, and Banking based on any specific cutoff date with our free online age calculator.">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #cbd5e1;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Top Nav */
+        .topnav {
+            margin-bottom: 20px;
+        }
+
+        .topnav a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .topnav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Calculator Card */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            margin-bottom: 8px;
+            color: var(--text-main);
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        @media (min-width: 640px) {
+            .form-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        input[type="date"] {
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            color: var(--text-main);
+            background-color: #fff;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="date"]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        button#calcBtn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            width: 100%;
+        }
+
+        @media (min-width: 640px) {
+            button#calcBtn {
+                width: auto;
+            }
+        }
+
+        button#calcBtn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        button#calcBtn:active {
+            transform: scale(0.98);
+        }
+
+        /* Output Box */
+        #output {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border: 1px solid #bfdbfe;
+            border-radius: var(--radius);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .output-title {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #1e40af;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .output-main {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e3a8a;
+            margin-bottom: 4px;
+        }
+
+        .output-sub {
+            font-size: 0.95krem;
+            color: #3b82f6;
+        }
+
+        /* SEO Content Section */
+        .seo-content {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+        }
+
+        .seo-content h2 {
+            font-size: 1.35rem;
+            margin-top: 24px;
+            margin-bottom: 12px;
+            color: var(--text-main);
+            border-bottom: 2px solid var(--bg-color);
+            padding-bottom: 8px;
+        }
+
+        .seo-content h2:first-of-type {
+            margin-top: 0;
+        }
+
+        .seo-content p, .seo-content ul, .seo-content ol {
+            margin-bottom: 16px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .seo-content ul, .seo-content ol {
+            padding-left: 20px;
+        }
+
+        .seo-content li {
+            margin-bottom: 6px;
+        }
+
+        .faq-item {
+            margin-bottom: 16px;
+        }
+
+        .faq-question {
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .related-tools ul {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            gap: 10px;
+        }
+
+        .related-tools li {
+            background: var(--bg-color);
+            padding: 10px 15px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        .related-tools a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .related-tools a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Top Navigation -->
+        <nav class="topnav">
+            <a href="/">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                Back to Home
+            </a>
+        </nav>
+
+        <!-- Calculator Main Card -->
+        <div class="card">
+            <h1>Government Exam Age Limit Calculator</h1>
+            <p class="subtitle">Check your exact age eligibility in Years, Months, and Days for UPSC, SSC, Banking, and other competitive examinations.</p>
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="dob">Date of Birth</label>
+                    <input type="date" id="dob">
+                </div>
+                <div class="form-group">
+                    <label for="cutoffDate">Exam Cutoff Date</label>
+                    <input type="date" id="cutoffDate">
+                </div>
+            </div>
+
+            <div class="btn-container">
+                <button id="calcBtn">Calculate Exact Age</button>
+            </div>
+
+            <div id="output">
+                <!-- Dynamically populated default/calculated result -->
+            </div>
+        </div>
+
+        <!-- SEO-Rich Detailed Guide -->
+        <div class="seo-content">
+            <h2>How to Use the Government Exam Age Limit Calculator</h2>
+            <ol>
+                <li><strong>Enter your Date of Birth:</strong> Select your accurate birth date from the calendar picker as recorded on your official documents (like your 10th-grade certificate).</li>
+                <li><strong>Select the Exam Cutoff Date:</strong> Input the official cutoff date specified in the government exam notification (e.g., August 1, 2024, or January 1, 2025).</li>
+                <li><strong>Click Calculate:</strong> Hit the "Calculate Exact Age" button to instantly process your exact duration down to the individual day.</li>
+                <li><strong>Verify Eligibility:</strong> Compare your exact years, months, and days against the official minimum and maximum age criteria mentioned in the recruitment advertisement.</li>
+            </ol>
+
+            <h2>How the Formula Works & Real-Life Example</h2>
+            <p>Calculating age for government exams is not just about subtracting the birth year from the cutoff year. It requires precise calendar math accounting for varying month lengths and leap years. The calculation sequentially determines:</p>
+            <ul>
+                <li><strong>Years:</strong> The full completed years between the Date of Birth and the Cutoff Date.</li>
+                <li><strong>Months:</strong> The remaining full months after accounting for the completed years.</li>
+                <li><strong>Days:</strong> The leftover days in the final incomplete month.</li>
+            </ul>
+            <p><strong>Real-Life Numerical Example:</strong> Suppose an official SSC notification sets the cutoff date as <strong>August 1, 2024</strong>. Your Date of Birth is <strong>May 15, 2000</strong>.</p>
+            <ul>
+                <li>From May 15, 2000 to May 15, 2024 = <strong>24 Years</strong>.</li>
+                <li>From May 15, 2024 to July 15, 2024 = <strong>2 Months</strong> (May 15 to June 15 is 1 month, June 15 to July 15 is 2 months).</li>
+                <li>From July 15, 2024 to August 1, 2024 = July has 31 days. Remaining days = (31 - 15) + 1 = 16 + 1 = <strong>17 Days</strong>.</li>
+            </ul>
+            <p>Your exact eligible age on the cutoff date would be <strong>24 Years, 2 Months, and 17 Days</strong>.</p>
+
+            <h2>Frequently Asked Questions (FAQs)</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">1. Why is an exact age calculator required for government exams?</div>
+                <p>Government exam boards (like UPSC, IBPS, or SSC) enforce strict age boundaries. Missing the limit by even a single day can lead to disqualification during document verification. This tool ensures absolute accuracy.</p>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">2. Which date is considered the official date of birth?</div>
+                <p>The date of birth entered must strictly match the birth date printed on your Secondary School Leaving Certificate (SSLC) or Matriculation / 10th Standard passing certificate.</p>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">3. How do I know the correct cutoff date for my exam?</div>
+                <p>The official recruitment notification released by the conducting authority explicitly mentions the crucial date used for determining age eligibility. Always check the official notification PDF.</p>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">4. Does this tool account for leap years?</div>
+                <p>Yes, standard calendar math logic integrated into the script accurately accounts for varying month lengths (28, 29, 30, or 31 days) and leap years.</p>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">5. Can category relaxations be applied using this tool?</div>
+                <p>While the tool calculates your absolute chronological age, you must manually add your category-based age relaxation (e.g., +3 years for OBC, +5 years for SC/ST) to the upper age limit specified in the exam guidelines.</p>
+            </div>
+
+            <h2>Related Tools</h2>
+            <div class="related-tools">
+                <ul>
+                    <li><a href="/tools/cgpa-to-percentage-calculator/">CGPA to Percentage Calculator</a></li>
+                    <li><a href="/tools/sip-step-up-calculator/">SIP Step-Up Calculator</a></li>
+                    <li><a href="/tools/compound-growth-rule72/">Compound Growth & Rule of 72 Calculator</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Schema Markup -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why is an exact age calculator required for government exams?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Government exam boards (like UPSC, IBPS, or SSC) enforce strict age boundaries. Missing the limit by even a single day can lead to disqualification during document verification. This tool ensures absolute accuracy."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which date is considered the official date of birth?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The date of birth entered must strictly match the birth date printed on your Secondary School Leaving Certificate (SSLC) or Matriculation / 10th Standard passing certificate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I know the correct cutoff date for my exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The official recruitment notification released by the conducting authority explicitly mentions the crucial date used for determining age eligibility. Always check the official notification PDF."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this tool account for leap years?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, standard calendar math logic integrated into the script accurately accounts for varying month lengths (28, 29, 30, or 31 days) and leap years."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can category relaxations be applied using this tool?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "While the tool calculates your absolute chronological age, you must manually add your category-based age relaxation (e.g., +3 years for OBC, +5 years for SC/ST) to the upper age limit specified in the exam guidelines."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <script>
+        // Helper function to format date as YYYY-MM-DD for input values
+        function formatDateToInput(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        // Set default values on page load (e.g., Cutoff = Today, DOB = 24 years ago)
+        const today = new Date();
+        const defaultDob = new Date(today.getFullYear() - 24, today.getMonth(), today.getDate());
+
+        const dobInput = document.getElementById('dob');
+        const cutoffInput = document.getElementById('cutoffDate');
+        const calcBtn = document.getElementById('calcBtn');
+        const outputDiv = document.getElementById('output');
+
+        dobInput.value = formatDateToInput(defaultDob);
+        cutoffInput.value = formatDateToInput(today);
+
+        function calculateAge(dobStr, cutoffStr) {
+            const dob = new Date(dobStr);
+            const cutoff = new Date(cutoffStr);
+
+            if (isNaN(dob.getTime()) || isNaN(cutoff.getTime())) {
+                return { error: "Please enter valid dates." };
+            }
+
+            if (dob > cutoff) {
+                return { error: "Date of Birth cannot be after the Cutoff Date." };
+            }
+
+            let years = cutoff.getFullYear() - dob.getFullYear();
+            let months = cutoff.getMonth() - dob.getMonth();
+            let days = cutoff.getDate() - dob.getDate();
+
+            if (days < 0) {
+                months--;
+                // Get number of days in the previous month of the cutoff date
+                const prevMonth = new Date(cutoff.getFullYear(), cutoff.getMonth(), 0);
+                days += prevMonth.getDate();
+            }
+
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+
+            // Total approximate metrics
+            const diffTime = Math.abs(cutoff - dob);
+            const totalDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+            const totalWeeks = Math.floor(totalDays / 7);
+            const totalHours = totalDays * 24;
+
+            return { years, months, days, totalDays, totalWeeks, totalHours };
+        }
+
+        function displayResult() {
+            const result = calculateAge(dobInput.value, cutoffInput.value);
+
+            if (result.error) {
+                outputDiv.innerHTML = `
+                    <div class="output-title">Error</div>
+                    <div class="output-main" style="color: #dc2626; font-size: 1.2rem;">${result.error}</div>
+                `;
+                return;
+            }
+
+            outputDiv.innerHTML = `
+                <div class="output-title">Exact Age on Cutoff Date</div>
+                <div class="output-main">${result.years} Years, ${result.months} Months, ${result.days} Days</div>
+                <div class="output-sub">Total Duration: ${result.totalDays.toLocaleString()} Days (~${result.totalWeeks.toLocaleString()} weeks)</div>
+            `;
+        }
+
+        // Run calculation on page load to meet requirements
+        displayResult();
+
+        // Attach event listener
+        calcBtn.addEventListener('click', displayResult);
+    </script>
+</body>
+</html>

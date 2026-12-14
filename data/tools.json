@@ -1,6 +1,16 @@
 {
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-14",
   "tools": [
+    {
+      "slug": "exam-age-limit-calculator",
+      "title": "Government Exam Age Limit Calculator",
+      "category": "Utility",
+      "description": "Calculate exact age in years, months, and days on a cutoff date.",
+      "status": "active",
+      "verified": false,
+      "created_at": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
     {
       "slug": "cgpa-to-percentage-calculator",
       "title": "CGPA to Percentage Calculator",
