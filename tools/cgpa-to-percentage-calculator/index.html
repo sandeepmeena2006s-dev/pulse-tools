@@ -5,6 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CGPA to Percentage Calculator - Convert 10-Point & 4-Point Scales Instantly</title>
     <meta name="description" content="Free online CGPA to Percentage calculator. Accurately convert 10-point and 4-point CGPA into exact percentage marks with instant results, formulas, and conversion guides.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "CGPA to Percentage Calculator",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    }
+    </script>
     <style>
         :root {
             --primary: #2563eb;
@@ -223,6 +233,7 @@
             </div>
 
             <button class="btn" id="calcBtn">Calculate Percentage</button>
+            <button class="btn" id="shareBtn" type="button" style="background:#fff;color:var(--primary);border:1px solid var(--border-color);margin-top:8px">Copy shareable result link</button>
 
             <div class="output-container" id="output">
                 <div class="output-title">Estimated Percentage</div>
@@ -387,9 +398,36 @@
             // Real-time calculation on input change for smooth UI
             cgpaInput.addEventListener('input', calculatePercentage);
 
-            // Execute initial pre-calculated default load
+            const query = new URLSearchParams(location.search);
+            if (query.has('scale')) scaleSelect.value = query.get('scale') === '4' ? '4' : '10';
+            if (query.has('cgpa')) cgpaInput.value = query.get('cgpa');
+            cgpaInput.max = scaleSelect.value;
+            cgpaLabel.textContent = scaleSelect.value === '10' ? 'Enter CGPA (0 - 10)' : 'Enter GPA (0 - 4)';
             calculatePercentage();
+
+            function updateShareUrl() {
+                const params = new URLSearchParams({ scale: scaleSelect.value, cgpa: cgpaInput.value });
+                history.replaceState(null, '', `${location.pathname}?${params.toString()}`);
+            }
+
+            document.getElementById('shareBtn').addEventListener('click', () => {
+                updateShareUrl();
+                if (!navigator.clipboard?.writeText) {
+                    document.getElementById('shareBtn').textContent = 'Copy the link from your address bar';
+                    return;
+                }
+                navigator.clipboard.writeText(location.href)
+                    .then(() => { document.getElementById('shareBtn').textContent = 'Link copied'; })
+                    .catch(() => { document.getElementById('shareBtn').textContent = 'Copy the link from your address bar'; });
+            });
+            calcBtn.addEventListener('click', updateShareUrl);
+            cgpaInput.addEventListener('change', updateShareUrl);
         });
     </script>
+    <footer style="max-width:800px;margin:32px auto 0;padding:20px 0;border-top:1px solid #e2e8f0;color:#64748b;font-size:.88rem">
+        <nav aria-label="Legal and company links" style="display:flex;flex-wrap:wrap;gap:12px 18px">
+            <a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/disclaimer.html">Disclaimer</a>
+        </nav>
+    </footer>
 </body>
 </html>

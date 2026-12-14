@@ -5,6 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SIP Step-Up Calculator - Calculate Mutual Fund Growth with Annual Increment</title>
     <meta name="description" content="Use our free online SIP Step-Up Calculator to estimate your mutual fund wealth creation when increasing your monthly investment annually by a fixed percentage.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "SIP Step-Up Calculator",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    }
+    </script>
     
     <style>
         :root {
@@ -291,6 +301,7 @@
             </div>
 
             <button id="calcBtn" class="btn">Calculate Wealth</button>
+            <button type="button" class="btn" id="shareBtn" style="background:#fff;color:var(--primary);border:1px solid var(--border-color);margin-top:8px">Copy shareable result link</button>
 
             <div id="output" class="output-container">
                 <!-- Dynamically populated via JS, pre-rendered default state below -->
@@ -436,11 +447,35 @@
             document.getElementById('resTotal').textContent = formatCurrency(totalValue);
         }
 
-        // Attach event listener
-        document.getElementById('calcBtn').addEventListener('click', calculateSIPStepUp);
+        const sipFields = ['monthlyInvestment', 'stepUpPercentage', 'expectedReturn', 'timePeriod'];
+        const sipParams = new URLSearchParams(location.search);
+        sipFields.forEach(id => {
+            if (sipParams.has(id)) document.getElementById(id).value = sipParams.get(id);
+        });
 
-        // Run calculation on page load to ensure default values match output
-        window.addEventListener('DOMContentLoaded', calculateSIPStepUp);
+        function updateShareUrl() {
+            const params = new URLSearchParams();
+            sipFields.forEach(id => params.set(id, document.getElementById(id).value));
+            history.replaceState(null, '', `${location.pathname}?${params.toString()}`);
+        }
+
+        document.getElementById('calcBtn').addEventListener('click', calculateSIPStepUp);
+        document.getElementById('shareBtn').addEventListener('click', () => {
+            updateShareUrl();
+            if (!navigator.clipboard?.writeText) {
+                document.getElementById('shareBtn').textContent = 'Copy the link from your address bar';
+                return;
+            }
+            navigator.clipboard.writeText(location.href)
+                .then(() => { document.getElementById('shareBtn').textContent = 'Link copied'; })
+                .catch(() => { document.getElementById('shareBtn').textContent = 'Copy the link from your address bar'; });
+        });
+        calculateSIPStepUp();
     </script>
+    <footer style="max-width:800px;margin:32px auto 0;padding:20px 0;border-top:1px solid #e2e8f0;color:#64748b;font-size:.88rem">
+        <nav aria-label="Legal and company links" style="display:flex;flex-wrap:wrap;gap:12px 18px">
+            <a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/disclaimer.html">Disclaimer</a>
+        </nav>
+    </footer>
 </body>
 </html>

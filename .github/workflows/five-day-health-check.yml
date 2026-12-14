@@ -25,13 +25,13 @@ jobs:
           pip install playwright
           playwright install chromium
 
-      - name: Run 5-Day Functional Health Check
+      - name: Run Tool, JSON, and Sitemap Health Check
         run: python scripts/health_check.py
 
       - name: Commit Health Audit Status
         run: |
           git config user.name "PulseTools-Bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/tools.json
-          git diff --cached --quiet || git commit -m "chore(audit): 5-day tool health check"
+          git add data/tools.json sitemap.xml
+          git diff --cached --quiet || git commit -m "chore(audit): validate tools and sitemap"
           git push

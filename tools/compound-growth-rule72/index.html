@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Compound Growth & Rule of 72 Calculator — PulseTools</title>
   <meta name="description" content="Calculate compound interest, exact doubling years vs Rule of 72 estimate, and inflation-adjusted value instantly." />
-  <link rel="canonical" href="https://example.pages.dev/tools/compound-growth-rule72/" />
+  <meta name="application-name" content="Pulse Tools">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -14,6 +14,27 @@
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "All",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Compound Growth & Rule of 72 Calculator",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type":"Question","name":"Is the projected return guaranteed?","acceptedAnswer":{"@type":"Answer","text":"No. The rate is an input assumption; actual investment returns vary and may be negative."}},
+      {"@type":"Question","name":"What does the Rule of 72 estimate?","acceptedAnswer":{"@type":"Answer","text":"It estimates years to double by dividing 72 by the annual percentage rate. It is a mental-math approximation, while the logarithmic value is exact for constant annual compounding."}},
+      {"@type":"Question","name":"Does the inflation-adjusted value include taxes or fees?","acceptedAnswer":{"@type":"Answer","text":"No. It discounts the projected amount using the inflation rate you enter, and does not model taxes, fees, deposits, or withdrawals."}}
+    ]
   }
   </script>
   <style>
@@ -26,6 +47,8 @@
     .wrap { max-width: 860px; margin: 24px auto; padding: 0 20px; }
     .nav { max-width: 860px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
     .nav a { color: var(--primary); font-weight: 800; text-decoration: none; font-size: 1.2rem; }
+    .nav .page-links { display:flex; flex-wrap:wrap; gap:8px 12px; justify-content:center; }
+    .nav .page-links a { font-size:.8rem; font-weight:600; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
     h1 { font-size: 1.7rem; margin-bottom: 6px; }
     .sub { color: var(--muted); margin-bottom: 18px; }
@@ -49,6 +72,9 @@
   <header>
     <div class="nav">
       <a href="/">← PulseTools</a>
+      <nav class="page-links" aria-label="Company and legal links">
+        <a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/disclaimer.html">Disclaimer</a>
+      </nav>
       <button type="button" id="themeBtn">Dark / Light</button>
     </div>
   </header>
@@ -81,6 +107,7 @@
         <button type="button" class="btn-primary" id="calcBtn">Calculate Growth</button>
         <button type="button" id="sampleBtn">Load Sample Preset</button>
         <button type="button" id="copyBtn">Copy Summary</button>
+        <button type="button" id="shareBtn">Copy shareable result link</button>
       </div>
 
       <div id="errorBox" class="error" role="alert"></div>
@@ -88,8 +115,15 @@
     </section>
 
     <section class="card">
-      <h2>How the Formula Works</h2>
+      <h2>How to Use This Calculator</h2>
+      <p>Enter a starting amount, an annual return assumption, a time horizon, and an optional inflation rate. Select Calculate Growth to see the projected balance, nominal gain, inflation-adjusted value, and estimated doubling time. These are mathematical projections, not promised investment returns.</p>
+      <h2>How the Formula Works &amp; Example</h2>
       <p>Future Value uses standard annual compounding: <strong>FV = P × (1 + r)<sup>t</sup></strong>. Exact doubling years equal <strong>ln(2) / ln(1 + r)</strong>, compared side-by-side against the mental math shortcut <strong>72 / r</strong>.</p>
+      <p>For example, $10,000 growing at an assumed 5% annually for 10 years becomes $10,000 × 1.05<sup>10</sup>, or about $16,289 before fees and taxes. At 5% inflation, its purchasing-power equivalent is about $9,994 in today's dollars.</p>
+      <h2>Frequently Asked Questions</h2>
+      <h3>Is the projected return guaranteed?</h3><p>No. The rate is an input assumption; actual investment returns vary and may be negative.</p>
+      <h3>What does the Rule of 72 estimate?</h3><p>It estimates years to double by dividing 72 by the annual percentage rate. It is a mental-math approximation, while the logarithmic value is exact for constant annual compounding.</p>
+      <h3>Does the inflation-adjusted value include taxes or fees?</h3><p>No. It discounts the projected amount using the inflation rate you enter, and does not model taxes, fees, deposits, or withdrawals.</p>
     </section>
 
     <section class="card">
@@ -101,7 +135,7 @@
   </main>
 
   <footer>
-    <p><a href="/about.html">About</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/contact.html">Contact</a></p>
+    <p><a href="/about.html">About</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/contact.html">Contact</a> · <a href="/disclaimer.html">Disclaimer</a></p>
   </footer>
 
   <script>
@@ -114,6 +148,10 @@
     });
 
     function runCalculation() {
+      const inputs = { p: "principal", r: "rate", y: "years", i: "inflation" };
+      const params = new URLSearchParams();
+      Object.entries(inputs).forEach(([key, id]) => params.set(key, document.getElementById(id).value));
+      history.replaceState(null, "", `${location.pathname}?${params.toString()}`);
       const P = parseFloat(document.getElementById("principal").value);
       const rPct = parseFloat(document.getElementById("rate").value);
       const t = parseFloat(document.getElementById("years").value);
@@ -151,6 +189,20 @@
     }
 
     document.getElementById("calcBtn").addEventListener("click", runCalculation);
+    const sharedInputs = new URLSearchParams(location.search);
+    [["p", "principal"], ["r", "rate"], ["y", "years"], ["i", "inflation"]].forEach(([key, id]) => {
+      if (sharedInputs.has(key)) document.getElementById(id).value = sharedInputs.get(key);
+    });
+    document.getElementById("shareBtn").addEventListener("click", () => {
+      runCalculation();
+      if (!navigator.clipboard?.writeText) {
+        document.getElementById("shareBtn").textContent = "Copy the link from your address bar";
+        return;
+      }
+      navigator.clipboard.writeText(location.href)
+        .then(() => { document.getElementById("shareBtn").textContent = "Link copied"; })
+        .catch(() => { document.getElementById("shareBtn").textContent = "Copy the link from your address bar"; });
+    });
     document.getElementById("sampleBtn").addEventListener("click", () => {
       document.getElementById("principal").value = 25000;
       document.getElementById("rate").value = 14;
