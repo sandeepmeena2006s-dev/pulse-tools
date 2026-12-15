@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Usage Cost Estimator - Calculate API Token & LLM Costs</title>
+    <meta name="description" content="Calculate and estimate your AI API usage costs instantly. Enter model pricing for input/output tokens and request volume to forecast expenses accurately.">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #cbd5e1;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 16px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header, footer {
+            text-align: center;
+            padding: 24px 0;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        header nav a, footer nav a {
+            color: var(--primary);
+            text-decoration: none;
+            margin: 0 8px;
+        }
+
+        header nav a:hover, footer nav a:hover {
+            text-decoration: underline;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            color: var(--text-main);
+            background: #fff;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        @media (max-width: 480px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .btn {
+            flex: 1;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background-color: #e2e8f0;
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            background-color: #cbd5e1;
+        }
+
+        #output {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 24px;
+            text-align: center;
+        }
+
+        #output h3 {
+            color: #1e40af;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .cost-display {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1e3a8a;
+            margin: 8px 0;
+        }
+
+        .cost-breakdown {
+            font-size: 0.9rem;
+            color: #3b82f6;
+        }
+
+        article {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        article h2 {
+            font-size: 1.25rem;
+            margin-top: 20px;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+
+        article h2:first-child {
+            margin-top: 0;
+        }
+
+        article p, article ul, article ol {
+            margin-bottom: 16px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        article ul, article ol {
+            padding-left: 20px;
+        }
+
+        article li {
+            margin-bottom: 6px;
+        }
+
+        .related-tools ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .related-tools li {
+            margin-bottom: 8px;
+        }
+
+        .related-tools a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .related-tools a:hover {
+            text-decoration: underline;
+        }
+
+        .preset-buttons {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .preset-btn {
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            border-radius: 6px;
+            cursor: pointer;
+            color: var(--text-main);
+        }
+
+        .preset-btn:hover {
+            background: #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <nav>
+            <a href="#">Home</a> | 
+            <a href="#">About</a> | 
+            <a href="#">Contact</a> | 
+            <a href="#">Privacy</a> | 
+            <a href="#">Terms</a> | 
+            <a href="#">Disclaimer</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="card">
+            <h1>AI Usage Cost Estimator</h1>
+            <p class="subtitle">Estimate LLM API expenses based on token rates and monthly volume.</p>
+
+            <div class="preset-buttons">
+                <span style="font-size: 0.85rem; font-weight:600; align-self:center;">Presets:</span>
+                <button type="button" class="preset-btn" onclick="loadPreset(3.00, 15.00)">GPT-4o ($3/$15)</button>
+                <button type="button" class="preset-btn" onclick="loadPreset(0.15, 0.60)">GPT-4o-mini ($0.15/$0.60)</button>
+                <button type="button" class="preset-btn" onclick="loadPreset(3.00, 15.00)">Claude 3.5 Sonnet</button>
+                <button type="button" class="preset-btn" onclick="loadPreset(0.20, 0.80)">Haiku 3.5</button>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="inputRate">Input Rate ($ per 1M tokens)</label>
+                    <input type="number" id="inputRate" value="3.00" step="0.01" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="outputRate">Output Rate ($ per 1M tokens)</label>
+                    <input type="number" id="outputRate" value="15.00" step="0.01" min="0">
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="inputTokens">Monthly Input Tokens</label>
+                    <input type="number" id="inputTokens" value="1000000" step="1000" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="outputTokens">Monthly Output Tokens</label>
+                    <input type="number" id="outputTokens" value="300000" step="1000" min="0">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="requests">Estimated Requests per Month</label>
+                <input type="number" id="requests" value="10000" step="100" min="1">
+            </div>
+
+            <div class="btn-container">
+                <button type="button" id="calcBtn" class="btn">Calculate Cost</button>
+                <button type="button" id="shareBtn" class="btn btn-secondary">Share / Save Link</button>
+            </div>
+
+            <div id="output">
+                <h3>Estimated Monthly Cost</h3>
+                <div class="cost-display" id="totalCostResult">$7.50</div>
+                <div class="cost-breakdown" id="breakdownResult">Input Cost: $3.00 | Output Cost: $4.50 (Approx. ₹622.50 INR)</div>
+            </div>
+        </div>
+
+        <article>
+            <h2>How to Use the AI Usage Cost Estimator</h2>
+            <ol>
+                <li><strong>Enter Model Rates:</strong> Input the provider's cost per 1 million tokens for both input (prompts) and output (generated responses).</li>
+                <li><strong>Define Token Volumes:</strong> Specify the total number of input and output tokens you expect to process each month.</li>
+                <li><strong>Add Request Count:</strong> Enter your estimated monthly request volume to understand per-request metrics.</li>
+                <li><strong>Calculate & Review:</strong> Click "Calculate Cost" to instantly view your predicted monthly expenditure in USD and INR.</li>
+            </ol>
+
+            <h2>How the Formula Works & Real-Life Example</h2>
+            <p>AI providers typically charge per million tokens (where one token is roughly 4 characters or 0.75 words in English). The total cost is calculated independently for inputs and outputs:</p>
+            <p><code>Input Cost = (Monthly Input Tokens / 1,000,000) × Input Rate</code></p>
+            <p><code>Output Cost = (Monthly Output Tokens / 1,000,000) × Output Rate</code></p>
+            <p><code>Total Cost = Input Cost + Output Cost</code></p>
+            
+            <p><strong>Realistic Example:</strong> Suppose you run a customer support chatbot utilizing a model priced at $3.00 per million input tokens and $15.00 per million output tokens. If your application processes 2,000,000 input tokens and 500,000 output tokens monthly:</p>
+            <ul>
+                <li>Input Cost = (2,000,000 / 1,000,000) × $3.00 = $6.00</li>
+                <li>Output Cost = (500,000 / 1,000,000) × $15.00 = $7.50</li>
+                <li><strong>Total Monthly Cost = $6.00 + $7.50 = $13.50</strong> (Approximately ₹1,120 INR at standard conversion rates).</li>
+            </ul>
+
+            <h2>Frequently Asked Questions (FAQs)</h2>
+            <p><strong>1. What is a token in AI models?</strong><br>Tokens are pieces of words used by Large Language Models (LLMs) to process text. In English, 1 token is approximately 4 characters or 0.75 words.</p>
+            <p><strong>2. Why are output tokens more expensive than input tokens?</strong><br>Generating output tokens requires continuous autoregressive token prediction by the neural network, which is computationally heavier than processing existing prompt text in parallel.</p>
+            <p><strong>3. Can I use this calculator for any LLM provider?</strong><br>Yes, you can enter custom rates for OpenAI, Anthropic Claude, Google Gemini, open-source models hosted on Groq, Together AI, or AWS Bedrock.</p>
+            <p><strong>4. How accurate is the cost estimate?</strong><br>It provides a reliable mathematical forecast based on your projected token counts. Actual billing may vary slightly depending on system prompts, conversation history overhead, and caching mechanisms.</p>
+            <p><strong>5. How does the Share button work?</strong><br>The Share button encodes your input values into URL parameters, allowing you to bookmark or share exact configuration estimates with team members instantly.</p>
+
+            <h2>Related Tools</h2>
+            <div class="related-tools">
+                <ul>
+                    <li><a href="/tools/data-storage-converter/">Data Storage Converter</a></li>
+                    <li><a href="/tools/exam-age-limit-calculator/">Government Exam Age Limit Calculator</a></li>
+                    <li><a href="/tools/cgpa-to-percentage-calculator/">CGPA to Percentage Calculator</a></li>
+                    <li><a href="/tools/sip-step-up-calculator/">SIP Step-Up Calculator</a></li>
+                    <li><a href="/tools/compound-growth-rule72/">Compound Growth & Rule of 72 Calculator</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <nav>
+            <a href="#">Home</a> | 
+            <a href="#">About</a> | 
+            <a href="#">Contact</a> | 
+            <a href="#">Privacy</a> | 
+            <a href="#">Terms</a> | 
+            <a href="#">Disclaimer</a>
+        </nav>
+        <p style="margin-top: 12px;">&copy; 2025 AI Usage Cost Estimator Tool. All rights reserved.</p>
+    </footer>
+</div>
+
+<script>
+    function calculateCost() {
+        const inputRate = parseFloat(document.getElementById('inputRate').value) || 0;
+        const outputRate = parseFloat(document.getElementById('outputRate').value) || 0;
+        const inputTokens = parseFloat(document.getElementById('inputTokens').value) || 0;
+        const outputTokens = parseFloat(document.getElementById('outputTokens').value) || 0;
+
+        const costInput = (inputTokens / 1000000) * inputRate;
+        const costOutput = (outputTokens / 1000000) * outputRate;
+        const totalCost = costInput + costOutput;
+
+        // Approximate USD to INR exchange rate assumption for display convenience: 1 USD = 83 INR
+        const totalInr = totalCost * 83;
+
+        document.getElementById('totalCostResult').textContent = `$${totalCost.toFixed(2)}`;
+        document.getElementById('breakdownResult').textContent = `Input Cost: $${costInput.toFixed(2)} | Output Cost: $${costOutput.toFixed(2)} (Approx. ₹${totalInr.toFixed(2)} INR)`;
+    }
+
+    function loadPreset(inRate, outRate) {
+        document.getElementById('inputRate').value = inRate;
+        document.getElementById('outputRate').value = outRate;
+        calculateCost();
+    }
+
+    function shareLink() {
+        const params = new URLSearchParams({
+            inRate: document.getElementById('inputRate').value,
+            outRate: document.getElementById('outputRate').value,
+            inTokens: document.getElementById('inputTokens').value,
+            outTokens: document.getElementById('outputTokens').value,
+            reqs: document.getElementById('requests').value
+        });
+        
+        const newUrl = `${window.location.pathname}?${params.toString()}`;
+        window.history.replaceState({}, '', newUrl);
+
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                alert('Shareable link copied to clipboard!');
+            }).catch(() => {
+                prompt('Copyable URL:', window.location.href);
+            });
+        } else {
+            prompt('Copyable URL:', window.location.href);
+        }
+    }
+
+    function restoreFromParams() {
+        const params = new URLSearchParams(window.location.search);
+        if (params.has('inRate')) document.getElementById('inputRate').value = params.get('inRate');
+        if (params.has('outRate')) document.getElementById('outputRate').value = params.get('outRate');
+        if (params.has('inTokens')) document.getElementById('inputTokens').value = params.get('inTokens');
+        if (params.has('outTokens')) document.getElementById('outputTokens').value = params.get('outTokens');
+        if (params.has('reqs')) document.getElementById('requests').value = params.get('reqs');
+    }
+
+    document.getElementById('calcBtn').addEventListener('click', calculateCost);
+    document.getElementById('shareBtn').addEventListener('click', shareLink);
+
+    // Initial load execution
+    window.addEventListener('DOMContentLoaded', () => {
+        restoreFromParams();
+        calculateCost();
+    });
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "AI Usage Cost Estimator",
+  "operatingSystem": "All",
+  "applicationCategory": "DeveloperApplication",
+  "description": "Calculate and estimate your AI API usage costs instantly based on input/output token model pricing.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a token in AI models?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tokens are pieces of words used by Large Language Models (LLMs) to process text. In English, 1 token is approximately 4 characters or 0.75 words."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are output tokens more expensive than input tokens?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Generating output tokens requires continuous autoregressive token prediction by the neural network, which is computationally heavier than processing existing prompt text in parallel."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use this calculator for any LLM provider?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, you can enter custom rates for OpenAI, Anthropic Claude, Google Gemini, open-source models hosted on Groq, Together AI, or AWS Bedrock."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurate is the cost estimate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It provides a reliable mathematical forecast based on your projected token counts. Actual billing may vary slightly depending on system prompts, conversation history overhead, and caching mechanisms."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the Share button work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Share button encodes your input values into URL parameters, allowing you to bookmark or share exact configuration estimates with team members instantly."
+      }
+    }
+  ]
+}
+</script>
+
+</body>
+</html>

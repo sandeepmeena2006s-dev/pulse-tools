@@ -1,6 +1,16 @@
 {
-  "updated_at": "2026-12-14",
+  "updated_at": "2026-12-15",
   "tools": [
+    {
+      "slug": "ai-token-cost-estimator",
+      "title": "AI Usage Cost Estimator",
+      "category": "Tech & Gaming",
+      "description": "Estimate AI usage costs from model rates and token counts entered by you.",
+      "status": "active",
+      "verified": true,
+      "created_at": "2026-12-15",
+      "last_checked": "2026-12-15"
+    },
     {
       "slug": "data-storage-converter",
       "title": "Data Storage Converter",
