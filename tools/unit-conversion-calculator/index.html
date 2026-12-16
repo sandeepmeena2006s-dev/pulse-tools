@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Everyday Unit Converter - Length, Weight, Temp & Volume</title>
+    <meta name="description" content="Free online Everyday Unit Converter tool. Easily convert common length, weight, temperature, and volume units instantly with live formulas and sharing.">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #cbd5e1;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        nav a {
+            color: var(--primary);
+            text-decoration: none;
+            margin: 0 8px;
+            font-size: 0.9rem;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            max-width: 700px;
+            width: 100%;
+            margin: 0 auto;
+            flex: 1;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            margin-bottom: 32px;
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            background: #fff;
+            color: var(--text-main);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        @media (max-width: 480px) {
+            .row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        button {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        #calcBtn {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        #calcBtn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        #shareBtn {
+            background-color: #e2e8f0;
+            color: var(--text-main);
+            flex: 0.4;
+        }
+
+        #shareBtn:hover {
+            background-color: #cbd5e1;
+        }
+
+        .output-box {
+            margin-top: 24px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .output-box h3 {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 4px;
+        }
+
+        .output-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .guide-section {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            margin-bottom: 32px;
+        }
+
+        .guide-section h2 {
+            font-size: 1.25rem;
+            margin-top: 20px;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+
+        .guide-section h2:first-child {
+            margin-top: 0;
+        }
+
+        .guide-section p, .guide-section li {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+        }
+
+        .guide-section ul {
+            padding-left: 20px;
+            margin-bottom: 16px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: auto;
+            padding: 20px 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        footer nav {
+            margin-bottom: 8px;
+        }
+    </style>
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Everyday Unit Converter",
+      "operatingSystem": "All",
+      "applicationCategory": "UtilityApplication",
+      "description": "Convert common length, weight, temperature, and volume units instantly with live formulas and sharing.",
+      "browser": "Requires JavaScript. Enabled in all modern browsers."
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I convert temperature between Celsius and Fahrenheit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "To convert Celsius to Fahrenheit, multiply by 9/5 and add 32. To convert Fahrenheit to Celsius, subtract 32 and multiply by 5/9."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many centimeters are in an inch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Exactly 2.54 centimeters make up one inch."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I share my specific conversion parameters?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! Click the 'Share' button to generate a unique URL containing your exact input values and unit selections."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between metric and imperial units?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Metric units (meters, kilograms, liters) are based on powers of 10 and used globally, while imperial units (inches, pounds, gallons) are traditionally used in countries like the United States."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this unit converter free to use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, this tool is completely free, runs instantly in your browser, and requires no downloads or registration."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="/">Home</a> | 
+            <a href="/about/">About</a> | 
+            <a href="/contact/">Contact</a> | 
+            <a href="/privacy/">Privacy</a> | 
+            <a href="/terms/">Terms</a> | 
+            <a href="/disclaimer/">Disclaimer</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="card">
+            <h1>Everyday Unit Converter</h1>
+            <p class="subtitle">Quickly switch between common length, weight, temperature, and volume metrics.</p>
+            
+            <div class="input-group">
+                <label for="category">Category</label>
+                <select id="category">
+                    <option value="length">Length</option>
+                    <option value="weight">Weight / Mass</option>
+                    <option value="temperature">Temperature</option>
+                    <option value="volume">Volume</option>
+                </select>
+            </div>
+
+            <div class="row">
+                <div class="input-group">
+                    <label for="inputValue">Value</label>
+                    <input type="number" id="inputValue" value="5" step="any">
+                </div>
+                <div class="input-group">
+                    <label for="fromUnit">From</label>
+                    <select id="fromUnit"></select>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="toUnit">To</label>
+                <select id="toUnit"></select>
+            </div>
+
+            <div class="btn-container">
+                <button id="calcBtn">Convert</button>
+                <button id="shareBtn" title="Copy shareable link">Share</button>
+            </div>
+
+            <div class="output-box">
+                <h3>Converted Result</h3>
+                <div id="output" class="output-value">--</div>
+            </div>
+        </div>
+
+        <section class="guide-section">
+            <h2>How to Use the Everyday Unit Converter</h2>
+            <ul>
+                <li><strong>Select Category:</strong> Choose the type of measurement you want to convert (Length, Weight, Temperature, or Volume).</li>
+                <li><strong>Enter Value:</strong> Input the numerical amount you wish to convert in the value field.</li>
+                <li><strong>Choose Units:</strong> Select your starting unit ('From') and your target unit ('To').</li>
+                <li><strong>Calculate & Share:</strong> Click 'Convert' to see the exact results instantly, or click 'Share' to copy a direct link to your calculation.</li>
+            </ul>
+
+            <h2>How the Formula Works & Real-Life Example</h2>
+            <p>Most conversions operate on a base multiplicative scale. For instance, length conversions scale relative to standard meters. If you are converting inches to centimeters, the conversion factor is strictly anchored to: <strong>1 inch = 2.54 cm</strong>.</p>
+            <p><strong>Real-Life Example:</strong> Imagine you are buying a piece of furniture online, and the dimensions list a length of <strong>12 inches</strong>. To find out how many centimeters that is for your room layout, you multiply 12 by the conversion factor (2.54). <br><em>Calculation: 12 × 2.54 = 30.48 cm.</em></p>
+
+            <h2>Frequently Asked Questions (FAQs)</h2>
+            <p><strong>Q: How do I convert temperature between Celsius and Fahrenheit?</strong><br>
+            A: To convert Celsius to Fahrenheit, multiply by 9/5 and add 32. To convert Fahrenheit to Celsius, subtract 32 and multiply by 5/9.</p>
+            
+            <p><strong>Q: How many centimeters are in an inch?</strong><br>
+            A: Exactly 2.54 centimeters make up one inch.</p>
+
+            <p><strong>Q: Can I share my specific conversion parameters?</strong><br>
+            A: Yes! Click the 'Share' button to generate a unique URL containing your exact input values and unit selections.</p>
+
+            <p><strong>Q: What is the difference between metric and imperial units?</strong><br>
+            A: Metric units (meters, kilograms, liters) are based on powers of 10 and used globally, while imperial units (inches, pounds, gallons) are traditionally used in countries like the United States.</p>
+
+            <p><strong>Q: Is this unit converter free to use?</strong><br>
+            A: Yes, this tool is completely free, runs instantly in your browser, and requires no downloads or registration.</p>
+
+            <h2>Related Tools</h2>
+            <ul>
+                <li><a href="/tools/ai-token-cost-estimator/">AI Usage Cost Estimator</a></li>
+                <li><a href="/tools/data-storage-converter/">Data Storage Converter</a></li>
+                <li><a href="/tools/exam-age-limit-calculator/">Government Exam Age Limit Calculator</a></li>
+                <li><a href="/tools/cgpa-to-percentage-calculator/">CGPA to Percentage Calculator</a></li>
+                <li><a href="/tools/sip-step-up-calculator/">SIP Step-Up Calculator</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <nav>
+            <a href="/">Home</a> | 
+            <a href="/about/">About</a> | 
+            <a href="/contact/">Contact</a> | 
+            <a href="/privacy/">Privacy</a> | 
+            <a href="/terms/">Terms</a> | 
+            <a href="/disclaimer/">Disclaimer</a>
+        </nav>
+        <p>&copy; 2025 Everyday Unit Converter. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const unitsData = {
+            length: {
+                m: { name: 'Meters (m)', base: 1 },
+                cm: { name: 'Centimeters (cm)', base: 0.01 },
+                mm: { name: 'Millimeters (mm)', base: 0.001 },
+                km: { name: 'Kilometers (km)', base: 1000 },
+                in: { name: 'Inches (in)', base: 0.0254 },
+                ft: { name: 'Feet (ft)', base: 0.3048 },
+                mi: { name: 'Miles (mi)', base: 1609.344 }
+            },
+            weight: {
+                kg: { name: 'Kilograms (kg)', base: 1 },
+                g: { name: 'Grams (g)', base: 0.001 },
+                mg: { name: 'Milligrams (mg)', base: 0.000001 },
+                lb: { name: 'Pounds (lb)', base: 0.45359237 },
+                oz: { name: 'Ounces (oz)', base: 0.028349523125 }
+            },
+            temperature: {
+                c: { name: 'Celsius (°C)' },
+                f: { name: 'Fahrenheit (°F)' },
+                k: { name: 'Kelvin (K)' }
+            },
+            volume: {
+                l: { name: 'Liters (L)', base: 1 },
+                ml: { name: 'Milliliters (mL)', base: 0.001 },
+                m3: { name: 'Cubic Meters (m³)', base: 1000 },
+                gal: { name: 'Gallons (US gal)', base: 3.78541 },
+                cup: { name: 'Cups (US)', base: 0.24 }
+            }
+        };
+
+        const categorySelect = document.getElementById('category');
+        const fromUnitSelect = document.getElementById('fromUnit');
+        const toUnitSelect = document.getElementById('toUnit');
+        const inputValue = document.getElementById('inputValue');
+        const outputDiv = document.getElementById('output');
+        const calcBtn = document.getElementById('calcBtn');
+        const shareBtn = document.getElementById('shareBtn');
+
+        function updateUnitDropdowns() {
+            const cat = categorySelect.value;
+            const units = unitsData[cat];
+            
+            fromUnitSelect.innerHTML = '';
+            toUnitSelect.innerHTML = '';
+
+            for (const key in units) {
+                fromUnitSelect.add(new Option(units[key].name, key));
+                toUnitSelect.add(new Option(units[key].name, key));
+            }
+
+            if (toUnitSelect.options.length > 1) {
+                toUnitSelect.selectedIndex = 1;
+            }
+        }
+
+        function convert() {
+            const cat = categorySelect.value;
+            const val = parseFloat(inputValue.value);
+            const from = fromUnitSelect.value;
+            const to = toUnitSelect.value;
+
+            if (isNaN(val)) {
+                outputDiv.textContent = "Please enter a valid number";
+                return;
+            }
+
+            let result = 0;
+
+            if (cat === 'temperature') {
+                let tempInCelsius = val;
+                if (from === 'f') tempInCelsius = (val - 32) * 5/9;
+                if (from === 'k') tempInCelsius = val - 273.15;
+
+                if (to === 'c') result = tempInCelsius;
+                else if (to === 'f') result = (tempInCelsius * 9/5) + 32;
+                else if (to === 'k') result = tempInCelsius + 273.15;
+            } else {
+                const units = unitsData[cat];
+                const baseValue = val * units[from].base;
+                result = baseValue / units[to].base;
+            }
+
+            outputDiv.textContent = `${Number(result.toFixed(4))} ${toUnitSelect.options[toUnitSelect.selectedIndex].text}`;
+        }
+
+        categorySelect.addEventListener('change', () => {
+            updateUnitDropdowns();
+            convert();
+        });
+
+        calcBtn.addEventListener('click', convert);
+        inputValue.addEventListener('input', convert);
+        fromUnitSelect.addEventListener('change', convert);
+        toUnitSelect.addEventListener('change', convert);
+
+        shareBtn.addEventListener('click', () => {
+            const params = new URLSearchParams({
+                category: categorySelect.value,
+                value: inputValue.value,
+                from: fromUnitSelect.value,
+                to: toUnitSelect.value
+            });
+            const shareUrl = `${window.location.origin}${window.location.pathname}?${params.toString()}`;
+            navigator.clipboard.writeText(shareUrl).then(() => {
+                alert('Shareable link copied to clipboard!');
+            });
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            if (params.has('category')) {
+                categorySelect.value = params.get('category');
+                updateUnitDropdowns();
+                if (params.has('from')) fromUnitSelect.value = params.get('from');
+                if (params.has('to')) toUnitSelect.value = params.get('to');
+                if (params.has('value')) inputValue.value = params.get('value');
+            } else {
+                updateUnitDropdowns();
+            }
+            convert();
+        });
+    </script>
+</body>
+</html>

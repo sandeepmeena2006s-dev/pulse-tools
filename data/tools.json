@@ -2,6 +2,16 @@
   "updated_at": "2026-12-16",
   "tools": [
     {
+      "slug": "unit-conversion-calculator",
+      "title": "Everyday Unit Converter",
+      "category": "Daily Utilities",
+      "description": "Convert common length, weight, temperature, and volume units.",
+      "status": "active",
+      "verified": true,
+      "created_at": "2026-12-16",
+      "last_checked": "2026-12-16"
+    },
+    {
       "slug": "ai-token-cost-estimator",
       "title": "AI Usage Cost Estimator",
       "category": "Tech & Gaming",
