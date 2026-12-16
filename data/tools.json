@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15",
+  "updated_at": "2026-12-16",
   "tools": [
     {
       "slug": "ai-token-cost-estimator",
@@ -9,7 +9,7 @@
       "status": "active",
       "verified": true,
       "created_at": "2026-12-15",
-      "last_checked": "2026-12-15"
+      "last_checked": "2026-12-16"
     },
     {
       "slug": "data-storage-converter",
@@ -19,7 +19,7 @@
       "status": "active",
       "verified": true,
       "created_at": "2026-12-14",
-      "last_checked": "2026-12-14"
+      "last_checked": "2026-12-16"
     },
     {
       "slug": "exam-age-limit-calculator",
@@ -29,7 +29,7 @@
       "status": "active",
       "verified": true,
       "created_at": "2026-12-14",
-      "last_checked": "2026-12-14"
+      "last_checked": "2026-12-16"
     },
     {
       "slug": "cgpa-to-percentage-calculator",
@@ -39,7 +39,7 @@
       "status": "active",
       "verified": true,
       "created_at": "2026-12-13",
-      "last_checked": "2026-12-14"
+      "last_checked": "2026-12-16"
     },
     {
       "slug": "sip-step-up-calculator",
@@ -49,7 +49,7 @@
       "status": "active",
       "verified": true,
       "created_at": "2026-12-11",
-      "last_checked": "2026-12-14"
+      "last_checked": "2026-12-16"
     },
     {
       "slug": "compound-growth-rule72",
@@ -70,7 +70,7 @@
         "AU"
       ],
       "created_at": "2026-12-11",
-      "last_checked": "2026-12-14",
+      "last_checked": "2026-12-16",
       "status": "active",
       "verified": true,
       "views": 1,
