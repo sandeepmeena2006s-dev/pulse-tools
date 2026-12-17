@@ -1,6 +1,16 @@
 {
-  "updated_at": "2026-12-16",
+  "updated_at": "2026-12-17",
   "tools": [
+    {
+      "slug": "gaming-release-countdown",
+      "title": "Gaming Release Countdown",
+      "category": "Tech & Gaming",
+      "description": "Plan a game launch with a customizable countdown and release-day checklist.",
+      "status": "active",
+      "verified": true,
+      "created_at": "2026-12-17",
+      "last_checked": "2026-12-17"
+    },
     {
       "slug": "unit-conversion-calculator",
       "title": "Everyday Unit Converter",
