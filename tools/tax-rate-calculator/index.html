@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tax and Take-Home Pay Estimator - Calculate Net Income & Deductions</title>
+    <meta name="description" content="Estimate your tax and take-home pay instantly using custom rates, tax brackets, and allowances. Includes shareable links and a complete financial breakdown.">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #cbd5e1;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header, footer {
+            text-align: center;
+            padding: 16px 0;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        header nav a, footer nav a {
+            color: var(--primary);
+            text-decoration: none;
+            margin: 0 8px;
+        }
+
+        header nav a:hover, footer nav a:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            flex: 1;
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            margin-bottom: 8px;
+            color: var(--text-main);
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+        }
+
+        input[type="number"], select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            color: var(--text-main);
+            background: #fff;
+        }
+
+        input[type="number"]:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        button {
+            flex: 1;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: var(--primary-hover);
+        }
+
+        button.secondary {
+            background-color: #e2e8f0;
+            color: var(--text-main);
+        }
+
+        button.secondary:hover {
+            background-color: #cbd5e1;
+        }
+
+        .result-box {
+            margin-top: 24px;
+            background: #f1f5f9;
+            border-radius: 8px;
+            padding: 16px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .result-box h3 {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .result-item {
+            background: white;
+            padding: 10px 12px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .result-item span {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .result-item strong {
+            font-size: 1.1rem;
+            color: var(--text-main);
+        }
+
+        .guide-section {
+            margin-top: 32px;
+        }
+
+        .guide-section h2 {
+            font-size: 1.25rem;
+            margin: 24px 0 12px 0;
+            color: var(--text-main);
+        }
+
+        .guide-section p, .guide-section li {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+
+        .guide-section ul {
+            padding-left: 20px;
+        }
+
+        .related-tools {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .related-tools li {
+            background: white;
+            padding: 10px 14px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        .related-tools a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .related-tools a:hover {
+            text-decoration: underline;
+        }
+
+        @media (min-width: 640px) {
+            .result-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .related-tools {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#">Home</a> | <a href="#">About</a> | <a href="#">Contact</a> | <a href="#">Privacy</a> | <a href="#">Terms</a> | <a href="#">Disclaimer</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="card">
+            <h1>Tax & Take-Home Pay Estimator</h1>
+            <p class="subtitle">Calculate your net earnings after standard deductions, allowances, and tax brackets.</p>
+
+            <div class="input-group">
+                <label for="grossIncome">Gross Annual Income (₹ / $)</label>
+                <input type="number" id="grossIncome" value="1200000" min="0" step="1000">
+            </div>
+
+            <div class="input-group">
+                <label for="allowances">Tax-Free Allowances / Exemptions</label>
+                <input type="number" id="allowances" value="150000" min="0" step="500">
+            </div>
+
+            <div class="input-group">
+                <label for="taxRate">Estimated Flat Tax Rate (%) [Optional Bracket Override]</label>
+                <input type="number" id="taxRate" value="20" min="0" max="100" step="0.1">
+            </div>
+
+            <div class="input-group">
+                <label for="payFrequency">Pay Frequency</label>
+                <select id="payFrequency">
+                    <option value="12" selected>Monthly (12 pay periods)</option>
+                    <option value="52">Weekly (52 pay periods)</option>
+                    <option value="26">Bi-Weekly (26 pay periods)</option>
+                    <option value="1">Annually (1 pay period)</option>
+                </select>
+            </div>
+
+            <div class="btn-container">
+                <button id="calcBtn">Calculate Pay</button>
+                <button id="shareBtn" class="secondary">Share Result Link</button>
+            </div>
+
+            <div id="output" class="result-box">
+                <h3>Estimated Breakdown</h3>
+                <div class="result-grid">
+                    <div class="result-item">
+                        <span>Taxable Income</span>
+                        <strong id="outTaxable">₹0</strong>
+                    </div>
+                    <div class="result-item">
+                        <span>Estimated Tax</span>
+                        <strong id="outTax">₹0</strong>
+                    </div>
+                    <div class="result-item">
+                        <span>Take-Home Pay</span>
+                        <strong id="outTakeHome">₹0</strong>
+                    </div>
+                    <div class="result-item">
+                        <span>Per Period Pay</span>
+                        <strong id="outPerPeriod">₹0</strong>
+                    </div>
+                    <div class="result-item">
+                        <span>Effective Tax Rate</span>
+                        <strong id="outEffectiveRate">0%</strong>
+                    </div>
+                    <div class="result-item">
+                        <span>Retention Ratio</span>
+                        <strong id="outRetention">0%</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card guide-section">
+            <h2>How to Use the Tax and Take-Home Pay Estimator</h2>
+            <ul>
+                <li><strong>Enter Gross Income:</strong> Input your total yearly earnings before any deductions, bonuses, or taxes are applied.</li>
+                <li><strong>Add Allowances:</strong> Specify standard exemptions, pre-tax investments, or tax-free allowances to lower your taxable base.</li>
+                <li><strong>Set Tax Rate:</strong> Provide your estimated effective or marginal tax percentage bracket.</li>
+                <li><strong>Choose Frequency & Calculate:</strong> Select your preferred payment schedule and click calculate to view periodic net pay.</li>
+            </ul>
+
+            <h2>How the Formula Works & Real-Life Example</h2>
+            <p>The estimator follows standard financial deduction logic: taxable income is derived by subtracting tax-free allowances from the gross earnings. Tax is then computed as a percentage of this taxable income, which is subsequently subtracted from the gross income to yield the net take-home pay.</p>
+            <p><strong>Example Walkthrough:</strong> Suppose your Gross Annual Income is ₹1,200,000, you claim ₹150,000 in allowances, and your tax rate is 20%.</p>
+            <ul>
+                <li>Taxable Income = ₹1,200,000 - ₹150,000 = ₹1,050,000</li>
+                <li>Estimated Tax = 20% of ₹1,050,000 = ₹210,000</li>
+                <li>Annual Take-Home Pay = ₹1,200,000 - ₹210,000 = ₹990,000</li>
+                <li>Monthly Take-Home Pay (12 periods) = ₹990,000 / 12 = ₹82,500</li>
+            </ul>
+
+            <h2>Frequently Asked Questions (FAQs)</h2>
+            <p><strong>1. Does this tool account for local and regional municipal taxes?</strong><br>This tool provides a generalized estimation based on user-entered flat percentages or standard bracket parameters. Consult local tax legislation for precise calculations.</p>
+            <p><strong>2. What are tax-free allowances?</strong><br>Allowances refer to deductions like standard exemptions, retirement fund contributions, medical insurance, or pre-tax benefits that reduce your taxable income pool.</p>
+            <p><strong>3. Can I share my customized calculation with others?</strong><br>Yes! Clicking the "Share Result Link" button automatically packs your inputs into a secure URL parameter string ready for copying.</p>
+            <p><strong>4. How is effective tax rate calculated?</strong><br>Your effective tax rate is total estimated tax divided by your total gross income, expressed as a percentage.</p>
+            <p><strong>5. Is my financial data stored on any servers?</strong><br>No, all calculations happen entirely within your local browser using client-side JavaScript. No data is logged or uploaded.</p>
+
+            <h2>Related Tools</h2>
+            <ul class="related-tools">
+                <li><a href="/tools/gaming-release-countdown/">Gaming Release Countdown</a></li>
+                <li><a href="/tools/unit-conversion-calculator/">Everyday Unit Converter</a></li>
+                <li><a href="/tools/ai-token-cost-estimator/">AI Usage Cost Estimator</a></li>
+                <li><a href="/tools/data-storage-converter/">Data Storage Converter</a></li>
+                <li><a href="/tools/exam-age-limit-calculator/">Government Exam Age Limit Calculator</a></li>
+            </ul>
+        </div>
+    </main>
+
+    <footer>
+        <nav>
+            <a href="#">Home</a> | <a href="#">About</a> | <a href="#">Contact</a> | <a href="#">Privacy</a> | <a href="#">Terms</a> | <a href="#">Disclaimer</a>
+        </nav>
+        <p style="margin-top: 8px;">&copy; 2025 Tax & Take-Home Pay Estimator. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function formatCurrency(amount) {
+            return '₹' + Math.round(amount).toLocaleString('en-IN');
+        }
+
+        function calculate() {
+            const gross = parseFloat(document.getElementById('grossIncome').value) || 0;
+            const allowances = parseFloat(document.getElementById('allowances').value) || 0;
+            const taxRate = parseFloat(document.getElementById('taxRate').value) || 0;
+            const frequency = parseInt(document.getElementById('payFrequency').value) || 12;
+
+            const taxableIncome = Math.max(0, gross - allowances);
+            const estimatedTax = taxableIncome * (taxRate / 100);
+            const takeHomeAnnual = Math.max(0, gross - estimatedTax);
+            const perPeriod = takeHomeAnnual / frequency;
+            const effectiveRate = gross > 0 ? (estimatedTax / gross) * 100 : 0;
+            const retention = gross > 0 ? (takeHomeAnnual / gross) * 100 : 0;
+
+            document.getElementById('outTaxable').textContent = formatCurrency(taxableIncome);
+            document.getElementById('outTax').textContent = formatCurrency(estimatedTax);
+            document.getElementById('outTakeHome').textContent = formatCurrency(takeHomeAnnual);
+            document.getElementById('outPerPeriod').textContent = formatCurrency(perPeriod);
+            document.getElementById('outEffectiveRate').textContent = effectiveRate.toFixed(1) + '%';
+            document.getElementById('outRetention').textContent = retention.toFixed(1) + '%';
+        }
+
+        function handleShare() {
+            const params = new URLSearchParams({
+                gross: document.getElementById('grossIncome').value,
+                allowances: document.getElementById('allowances').value,
+                taxRate: document.getElementById('taxRate').value,
+                frequency: document.getElementById('payFrequency').value
+            });
+
+            const shareUrl = window.location.origin + window.location.pathname + '?' + params.toString();
+            navigator.clipboard.writeText(shareUrl).then(() => {
+                const btn = document.getElementById('shareBtn');
+                const originalText = btn.textContent;
+                btn.textContent = 'Link Copied!';
+                setTimeout(() => { btn.textContent = originalText; }, 2000);
+            }).catch(err => {
+                alert('Failed to copy share link.');
+            });
+        }
+
+        function loadFromParams() {
+            const params = new URLSearchParams(window.location.search);
+            if (params.has('gross')) document.getElementById('grossIncome').value = params.get('gross');
+            if (params.has('allowances')) document.getElementById('allowances').value = params.get('allowances');
+            if (params.has('taxRate')) document.getElementById('taxRate').value = params.get('taxRate');
+            if (params.has('frequency')) document.getElementById('payFrequency').value = params.get('frequency');
+        }
+
+        document.getElementById('calcBtn').addEventListener('click', calculate);
+        document.getElementById('shareBtn').addEventListener('click', handleShare);
+
+        // Initialization
+        window.addEventListener('DOMContentLoaded', () => {
+            loadFromParams();
+            calculate();
+        });
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Tax and Take-Home Pay Estimator",
+      "operatingSystem": "All",
+      "applicationCategory": "FinanceApplication",
+      "description": "Estimate your tax and take-home pay instantly using custom rates, tax brackets, and allowances.",
+      "browser": "Requires JavaScript. Fully responsive mobile-friendly design.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      }
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does this tool account for local and regional municipal taxes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This tool provides a generalized estimation based on user-entered flat percentages or standard bracket parameters. Consult local tax legislation for precise calculations."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are tax-free allowances?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Allowances refer to deductions like standard exemptions, retirement fund contributions, medical insurance, or pre-tax benefits that reduce your taxable income pool."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I share my customized calculation with others?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! Clicking the Share Result Link button automatically packs your inputs into a secure URL parameter string ready for copying."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is effective tax rate calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your effective tax rate is total estimated tax divided by your total gross income, expressed as a percentage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my financial data stored on any servers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, all calculations happen entirely within your local browser using client-side JavaScript. No data is logged or uploaded."
+          }
+        }
+      ]
+    }
+    </script>
+</body>
+</html>

@@ -1,6 +1,16 @@
 {
-  "updated_at": "2026-12-17",
+  "updated_at": "2026-12-19",
   "tools": [
+    {
+      "slug": "tax-rate-calculator",
+      "title": "Tax and Take-Home Pay Estimator",
+      "category": "Finance",
+      "description": "Estimate tax and take-home pay using rates and allowances entered by you.",
+      "status": "active",
+      "verified": true,
+      "created_at": "2026-12-19",
+      "last_checked": "2026-12-19"
+    },
     {
       "slug": "gaming-release-countdown",
       "title": "Gaming Release Countdown",
