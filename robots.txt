@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://example.pages.dev/sitemap.xml
+Sitemap: https://pulse-tools.sandeepmeena2006s.workers.dev/sitemap.xml
