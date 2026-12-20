@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Study Planner - Daily Revision Schedule Calculator</title>
+    <meta name="description" content="Build an optimized daily revision plan from your exam date and available study time with this free interactive exam study planner and calculator.">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #cbd5e1;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header, footer {
+            text-align: center;
+            padding: 16px 0;
+        }
+
+        header nav a, footer nav a {
+            color: var(--primary);
+            text-decoration: none;
+            margin: 0 8px;
+            font-size: 0.9rem;
+        }
+
+        header nav a:hover, footer nav a:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            flex: 1;
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            margin-bottom: 24px;
+            border: 1px solid #e2e8f0;
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            margin-bottom: 8px;
+            color: #0f172a;
+        }
+
+        .subtitle {
+            color: var(--text-light);
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+
+        input[type="date"],
+        input[type="number"],
+        input[type="text"] {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            background-color: #fff;
+            color: var(--text);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        button {
+            flex: 1;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: var(--primary-hover);
+        }
+
+        button.secondary {
+            background-color: #e2e8f0;
+            color: var(--text);
+        }
+
+        button.secondary:hover {
+            background-color: #cbd5e1;
+        }
+
+        #output {
+            margin-top: 24px;
+            padding: 16px;
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+        }
+
+        .result-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #1e40af;
+            margin-bottom: 8px;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .result-item {
+            background: white;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #dbeafe;
+            text-align: center;
+        }
+
+        .result-item span {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .result-item strong {
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+        .guide-section h2 {
+            font-size: 1.25rem;
+            margin-top: 24px;
+            margin-bottom: 12px;
+            color: #0f172a;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 6px;
+        }
+
+        .guide-section p, .guide-section ul, .guide-section ol {
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            color: #334155;
+        }
+
+        .guide-section ul, .guide-section ol {
+            padding-left: 20px;
+        }
+
+        .guide-section li {
+            margin-bottom: 6px;
+        }
+
+        .faq-item {
+            margin-bottom: 14px;
+        }
+
+        .faq-item h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+
+        footer {
+            margin-top: auto;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            border-top: 1px solid #e2e8f0;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 8px;
+            }
+            .card {
+                padding: 16px;
+            }
+            .btn-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#">Home</a> | <a href="#">About</a> | <a href="#">Contact</a> | <a href="#">Privacy</a> | <a href="#">Terms</a> | <a href="#">Disclaimer</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="card">
+            <h1>Exam Study Planner</h1>
+            <p class="subtitle">Build an optimized daily revision plan from your exam date and available study hours.</p>
+            
+            <div class="input-group">
+                <label for="examDate">Exam Date</label>
+                <input type="date" id="examDate">
+            </div>
+
+            <div class="input-group">
+                <label for="totalTopics">Total Topics / Chapters to Cover</label>
+                <input type="number" id="totalTopics" min="1" value="20">
+            </div>
+
+            <div class="input-group">
+                <label for="dailyHours">Available Study Hours Per Day</label>
+                <input type="number" id="dailyHours" min="0.5" max="24" step="0.5" value="4">
+            </div>
+
+            <div class="input-group">
+                <label for="bufferDays">Buffer / Revision Days Before Exam</label>
+                <input type="number" id="bufferDays" min="0" value="3">
+            </div>
+
+            <div class="btn-container">
+                <button id="calcBtn">Calculate Study Plan</button>
+                <button id="shareBtn" class="secondary">Share Plan Link</button>
+            </div>
+
+            <div id="output">
+                <!-- Pre-calculated or dynamic results will render here -->
+            </div>
+        </div>
+
+        <div class="card guide-section">
+            <h2>How to Use the Exam Study Planner</h2>
+            <ol>
+                <li><strong>Enter your Exam Date:</strong> Select the exact calendar date when your exam is scheduled.</li>
+                <li><strong>Define Your Scope:</strong> Input the total number of chapters, syllabus units, or topics you need to master.</li>
+                <li><strong>Set Your Availability:</strong> Estimate how many realistic hours you can dedicate to studying each day.</li>
+                <li><strong>Allocate Buffer Days:</strong> Choose how many days prior to the exam you want strictly reserved for mock tests and final revision, then hit calculate.</li>
+            </ol>
+
+            <h2>How the Formula Works & Real-Life Example</h2>
+            <p>The planner computes your target schedule dynamically by calculating the absolute days between today and your exam date, subtracting your buffer days to find your active preparation window.</p>
+            <p><strong>Formula breakdown:</strong></p>
+            <ul>
+                <li><strong>Total Calendar Days =</strong> Exam Date - Current Date</li>
+                <li><strong>Active Study Days =</strong> Total Calendar Days - Buffer Days</li>
+                <li><strong>Total Available Hours =</strong> Active Study Days × Daily Study Hours</li>
+                <li><strong>Daily Topics Target =</strong> Total Topics ÷ Active Study Days</li>
+                <li><strong>Hours Per Topic =</strong> Total Available Hours ÷ Total Topics</li>
+            </ul>
+            <p><strong>Real-Life Numerical Example:</strong> Imagine you are preparing for a competitive exam with an all-inclusive fee budget or standardized syllabus. Suppose you have <strong>25 calendar days</strong> left, and you set aside <strong>5 buffer days</strong> for past papers. That leaves you with <strong>20 active study days</strong>. If your syllabus has <strong>40 total chapters</strong> and you study <strong>5 hours daily</strong>:</p>
+            <ul>
+                <li>Active Study Days = 25 - 5 = 20 days</li>
+                <li>Total Available Hours = 20 days × 5 hours = 100 hours</li>
+                <li>Daily Topic Target = 40 chapters ÷ 20 days = 2 chapters per day</li>
+                <li>Time Budget Per Topic = 100 hours ÷ 40 chapters = 2.5 hours per chapter</li>
+            </ul>
+
+            <h2>Frequently Asked Questions (FAQs)</h2>
+            <div class="faq-item">
+                <h3>What happens if my active study days drop to zero or negative?</h3>
+                <p>If your exam date is too close or your buffer days exceed the remaining calendar duration, the planner will alert you to adjust your dates or reduce buffer days.</p>
+            </div>
+            <div class="faq-item">
+                <h3>How do I save my customized schedule?</h3>
+                <p>Click the "Share Plan Link" button. It instantly encodes all your inputs into a shareable URL that you can bookmark or send to study partners.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Should I count weekends differently?</h3>
+                <p>This tool assumes an average distribution of daily hours. If weekends allow more study time, you can input a weighted average or run separate scenarios.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Are breaks factored into the study hours?</h3>
+                <p>Available study hours should represent your <em>focused</em> net study time (excluding long breaks or distractions).</p>
+            </div>
+            <div class="faq-item">
+                <h3>Is my data sent to any server?</h3>
+                <p>No, all calculations happen entirely inside your browser using vanilla JavaScript for absolute privacy.</p>
+            </div>
+
+            <h2>Related Tools</h2>
+            <ul>
+                <li><a href="/tools/tax-rate-calculator/">Tax and Take-Home Pay Estimator</a></li>
+                <li><a href="/tools/gaming-release-countdown/">Gaming Release Countdown</a></li>
+                <li><a href="/tools/unit-conversion-calculator/">Everyday Unit Converter</a></li>
+                <li><a href="/tools/ai-token-cost-estimator/">AI Usage Cost Estimator</a></li>
+                <li><a href="/tools/data-storage-converter/">Data Storage Converter</a></li>
+            </ul>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Exam Study Planner Tool. All rights reserved.</p>
+        <nav style="margin-top: 8px;">
+            <a href="#">Home</a> | <a href="#">About</a> | <a href="#">Contact</a> | <a href="#">Privacy</a> | <a href="#">Terms</a> | <a href="#">Disclaimer</a>
+        </nav>
+    </footer>
+
+    <!-- JSON-LD Schemas -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Exam Study Planner",
+      "operatingSystem": "All",
+      "applicationCategory": "EducationalApplication",
+      "description": "Build an optimized daily revision plan from your exam date and available study hours.",
+      "browserRequirements": "Requires JavaScript. Requires HTML5.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What happens if my active study days drop to zero or negative?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If your exam date is too close or your buffer days exceed the remaining calendar duration, the planner will alert you to adjust your dates or reduce buffer days."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I save my customized schedule?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Click the 'Share Plan Link' button. It instantly encodes all your inputs into a shareable URL that you can bookmark or send to study partners."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I count weekends differently?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This tool assumes an average distribution of daily hours. If weekends allow more study time, you can input a weighted average or run separate scenarios."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are breaks factored into the study hours?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Available study hours should represent your focused net study time excluding long breaks or distractions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my data sent to any server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, all calculations happen entirely inside your browser using vanilla JavaScript for absolute privacy."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const examDateInput = document.getElementById('examDate');
+            const totalTopicsInput = document.getElementById('totalTopics');
+            const dailyHoursInput = document.getElementById('dailyHours');
+            const bufferDaysInput = document.getElementById('bufferDays');
+            const calcBtn = document.getElementById('calcBtn');
+            const shareBtn = document.getElementById('shareBtn');
+            const output = document.getElementById('output');
+
+            // Set default exam date to 30 days from today if not set
+            const defaultDate = new Date();
+            defaultDate.setDate(defaultDate.getDate() + 30);
+            examDateInput.valueAsDate = defaultDate;
+
+            // Load from URL Search Params if available
+            const params = new URLSearchParams(window.location.search);
+            if (params.has('examDate')) examDateInput.value = params.get('examDate');
+            if (params.has('totalTopics')) totalTopicsInput.value = params.get('totalTopics');
+            if (params.has('dailyHours')) dailyHoursInput.value = params.get('dailyHours');
+            if (params.has('bufferDays')) bufferDaysInput.value = params.get('bufferDays');
+
+            function calculatePlan() {
+                const examDateVal = new Date(examDateInput.value);
+                const today = new Date();
+                today.setHours(0,0,0,0);
+
+                const totalTopics = parseFloat(totalTopicsInput.value) || 0;
+                const dailyHours = parseFloat(dailyHoursInput.value) || 0;
+                const bufferDays = parseInt(bufferDaysInput.value) || 0;
+
+                if (isNaN(examDateVal.getTime())) {
+                    output.innerHTML = `<div class="result-title" style="color: #dc2626;">Invalid Exam Date</div><p>Please select a valid upcoming exam date.</p>`;
+                    return;
+                }
+
+                const diffTime = examDateVal - today;
+                const totalDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+                if (totalDays <= 0) {
+                    output.innerHTML = `<div class="result-title" style="color: #dc2626;">Exam Date Has Passed</div><p>Please select a future date for your exam.</p>`;
+                    return;
+                }
+
+                const activeDays = totalDays - bufferDays;
+
+                if (activeDays <= 0) {
+                    output.innerHTML = `<div class="result-title" style="color: #dc2626;">Buffer Days Exceed Timeline</div><p>You have ${totalDays} total days until the exam, but you requested ${bufferDays} buffer days. Please reduce buffer days or pick a later exam date.</p>`;
+                    return;
+                }
+
+                const totalHours = activeDays * dailyHours;
+                const topicsPerDay = (totalTopics / activeDays).toFixed(2);
+                const hoursPerTopic = totalTopics > 0 ? (totalHours / totalTopics).toFixed(2) : 0;
+
+                output.innerHTML = `
+                    <div class="result-title">Your Custom Revision Schedule</div>
+                    <p>You have <strong>${totalDays}</strong> days until your exam, with <strong>${activeDays}</strong> active study days (${bufferDays} buffer days reserved).</p>
+                    <div class="result-grid">
+                        <div class="result-item">
+                            <span>Active Study Days</span>
+                            <strong>${activeDays} days</strong>
+                        </div>
+                        <div class="result-item">
+                            <span>Total Study Hours</span>
+                            <strong>${totalHours} hrs</strong>
+                        </div>
+                        <div class="result-item">
+                            <span>Topics / Day</span>
+                            <strong>${topicsPerDay}</strong>
+                        </div>
+                        <div class="result-item">
+                            <span>Hours / Topic</span>
+                            <strong>${hoursPerTopic} hrs</strong>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Calculate on load
+            calculatePlan();
+
+            // Calculate on button click
+            calcBtn.addEventListener('click', calculatePlan);
+
+            // Share button functionality
+            shareBtn.addEventListener('click', () => {
+                const params = new URLSearchParams({
+                    examDate: examDateInput.value,
+                    totalTopics: totalTopicsInput.value,
+                    dailyHours: dailyHoursInput.value,
+                    bufferDays: bufferDaysInput.value
+                });
+
+                const newUrl = `${window.location.pathname}?${params.toString()}`;
+                window.history.replaceState({}, '', newUrl);
+
+                navigator.clipboard.writeText(window.location.href).then(() => {
+                    const originalText = shareBtn.textContent;
+                    shareBtn.textContent = 'Link Copied to Clipboard!';
+                    setTimeout(() => {
+                        shareBtn.textContent = originalText;
+                    }, 2000);
+                }).catch(err => {
+                    alert('Unable to copy link. You can manually copy the URL from your address bar.');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

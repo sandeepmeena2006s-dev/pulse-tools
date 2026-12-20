@@ -1,6 +1,16 @@
 {
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-20",
   "tools": [
+    {
+      "slug": "exam-study-planner",
+      "title": "Exam Study Planner",
+      "category": "Education",
+      "description": "Build a daily revision plan from your exam date and available study time.",
+      "status": "active",
+      "verified": true,
+      "created_at": "2026-12-20",
+      "last_checked": "2026-12-20"
+    },
     {
       "slug": "tax-rate-calculator",
       "title": "Tax and Take-Home Pay Estimator",
