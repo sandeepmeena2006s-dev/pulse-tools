@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FD Maturity & Interest Calculator - Calculate Fixed Deposit Returns</title>
+    <meta name="description" content="Calculate your Fixed Deposit (FD) maturity amount, total interest earned, and effective yield with compounding frequency options using our free online FD calculator.">
+    <style>
+        :root {
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #cbd5e1;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        header h1 {
+            font-size: 1.75rem;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            margin-bottom: 24px;
+            width: 100%;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+
+        input[type="number"], select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            color: var(--text-main);
+            background: #fff;
+            transition: border-color 0.2s;
+        }
+
+        input[type="number"]:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        #calcBtn {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        #calcBtn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        #shareBtn {
+            background-color: #e2e8f0;
+            color: var(--text-main);
+        }
+
+        #shareBtn:hover {
+            background-color: #cbd5e1;
+        }
+
+        .output-card {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .output-card h3 {
+            font-size: 1.1rem;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+            border-bottom: 1px solid #bae6fd;
+            padding-bottom: 8px;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .result-row.total {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--primary-dark);
+            margin-top: 12px;
+            padding-top: 8px;
+            border-top: 1px dashed #7dd3fc;
+        }
+
+        .guide-section {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            margin-bottom: 24px;
+            width: 100%;
+        }
+
+        .guide-section h2 {
+            font-size: 1.25rem;
+            margin-top: 20px;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+
+        .guide-section h2:first-child {
+            margin-top: 0;
+        }
+
+        .guide-section p, .guide-section ul, .guide-section ol {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+        }
+
+        .guide-section ul, .guide-section ol {
+            padding-left: 20px;
+        }
+
+        .guide-section li {
+            margin-bottom: 6px;
+        }
+
+        .faq-item {
+            margin-bottom: 14px;
+        }
+
+        .faq-item h3 {
+            font-size: 1rem;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .related-tools ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .related-tools li {
+            margin-bottom: 8px;
+        }
+
+        .related-tools a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .related-tools a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: auto;
+            padding: 16px 0;
+            border-top: 1px solid var(--border-color);
+            width: 100%;
+            max-width: 680px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            background: #1e293b;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            .card, .guide-section {
+                padding: 16px;
+            }
+            .btn-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "FD Maturity & Interest Calculator",
+      "operatingSystem": "All",
+      "applicationCategory": "FinanceApplication",
+      "description": "Calculate your Fixed Deposit (FD) maturity amount, total interest earned, and compound interest effortlessly.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is compound interest in a Fixed Deposit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Compound interest means that interest is calculated not only on the initial principal you deposited, but also on the accumulated interest from previous periods, leading to faster growth."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does compounding frequency affect my FD returns?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The more frequently interest is compounded (e.g., quarterly vs. annually), the higher your overall maturity amount will be because interest starts earning interest sooner."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is FD interest taxable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, interest earned on fixed deposits is generally taxable according to your income tax slab rates, and banks may deduct Tax Deducted at Source (TDS) if interest exceeds specified thresholds."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I withdraw my Fixed Deposit before maturity?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most banks allow premature withdrawal of FDs, though they usually charge a small penalty fee and offer a lower interest rate applicable for the period the deposit was actually held."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between Simple and Compound Interest for FDs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Simple interest is calculated only on the principal amount for the entire duration, whereas compound interest factors in periodic interest re-investment, yielding higher returns for terms longer than a year."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>FD Maturity & Interest Calculator</h1>
+            <p>Compute fixed deposit returns and compound growth instantly</p>
+        </header>
+
+        <main class="card">
+            <div class="form-group">
+                <label for="principal">Principal Amount (₹ / $)</label>
+                <input type="number" id="principal" value="100000" min="1" step="any">
+            </div>
+
+            <div class="form-group">
+                <label for="rate">Annual Interest Rate (% p.a.)</label>
+                <input type="number" id="rate" value="6.5" min="0.01" step="0.01">
+            </div>
+
+            <div class="form-group">
+                <label for="time">Time Period (Years)</label>
+                <input type="number" id="time" value="5" min="0.01" step="0.01">
+            </div>
+
+            <div class="form-group">
+                <label for="frequency">Compounding Frequency</label>
+                <select id="frequency">
+                    <option value="1">Annually (1 time/year)</option>
+                    <option value="2">Half-Yearly (2 times/year)</option>
+                    <option value="4" selected>Quarterly (4 times/year)</option>
+                    <option value="12">Monthly (12 times/year)</option>
+                </select>
+            </div>
+
+            <div class="btn-container">
+                <button id="calcBtn">Calculate Maturity</button>
+                <button id="shareBtn">Share / Copy Link</button>
+            </div>
+
+            <div id="output" class="output-card" aria-live="polite">
+                <!-- Populated via JavaScript -->
+            </div>
+        </main>
+
+        <section class="guide-section">
+            <h2>How to Use the FD Maturity & Interest Calculator</h2>
+            <ol>
+                <li><strong>Enter Principal:</strong> Input your total initial investment amount in the principal field.</li>
+                <li><strong>Set Interest Rate:</strong> Provide the annual percentage rate (p.a.) offered by your financial institution.</li>
+                <li><strong>Define Duration & Frequency:</strong> Specify the time horizon in years and select how often the interest compounds (e.g., quarterly).</li>
+                <li><strong>Review Results:</strong> Click 'Calculate Maturity' to instantly inspect your total interest earned and final maturity payout.</li>
+            </ol>
+
+            <h2>How the Formula Works & Real-Life Example</h2>
+            <p>Fixed deposits generally use the compound interest formula to calculate returns:</p>
+            <p><strong>A = P × (1 + r / n)<sup>n × t</sup></strong></p>
+            <p>Where:</p>
+            <ul>
+                <li><strong>A</strong> = Final Maturity Amount</li>
+                <li><strong>P</strong> = Principal Amount</li>
+                <li><strong>r</strong> = Annual Interest Rate (decimal, e.g., 6.5% = 0.065)</li>
+                <li><strong>n</strong> = Compounding frequency per year (e.g., 4 for quarterly)</li>
+                <li><strong>t</strong> = Investment tenure in years</li>
+            </ul>
+            <p><strong>Real-Life Example:</strong> Suppose you invest ₹1,00,000 (P) for 5 years (t) at an annual interest rate of 6.5% (r = 0.065) compounded quarterly (n = 4).</p>
+            <ul>
+                <li>Rate per period: 0.065 / 4 = 0.01625</li>
+                <li>Total compounding periods: 4 × 5 = 20</li>
+                <li>Maturity Amount (A) = 100,000 × (1 + 0.01625)<sup>20</sup> ≈ ₹1,38,042</li>
+                <li>Total Interest Earned = ₹1,38,042 - ₹1,00,000 = ₹38,042</li>
+            </ul>
+
+            <h2>Frequently Asked Questions (FAQs)</h2>
+            
+            <div class="faq-item">
+                <h3>1. What is compound interest in a Fixed Deposit?</h3>
+                <p>Compound interest means that interest is calculated not only on the initial principal you deposited, but also on the accumulated interest from previous periods, leading to faster growth.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>2. How does compounding frequency affect my FD returns?</h3>
+                <p>The more frequently interest is compounded (e.g., quarterly vs. annually), the higher your overall maturity amount will be because interest starts earning interest sooner.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>3. Is FD interest taxable?</h3>
+                <p>Yes, interest earned on fixed deposits is generally taxable according to your income tax slab rates, and banks may deduct Tax Deducted at Source (TDS) if interest exceeds specified thresholds.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>4. Can I withdraw my Fixed Deposit before maturity?</h3>
+                <p>Most banks allow premature withdrawal of FDs, though they usually charge a small penalty fee and offer a lower interest rate applicable for the period the deposit was actually held.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>5. What is the difference between Simple and Compound Interest for FDs?</h3>
+                <p>Simple interest is calculated only on the principal amount for the entire duration, whereas compound interest factors in periodic interest re-investment, yielding higher returns for terms longer than a year.</p>
+            </div>
+
+            <div class="related-tools">
+                <h2>Related Tools</h2>
+                <ul>
+                    <li><a href="/tools/exam-study-planner/">Exam Study Planner</a></li>
+                    <li><a href="/tools/tax-rate-calculator/">Tax and Take-Home Pay Estimator</a></li>
+                    <li><a href="/tools/gaming-release-countdown/">Gaming Release Countdown</a></li>
+                    <li><a href="/tools/unit-conversion-calculator/">Everyday Unit Converter</a></li>
+                    <li><a href="/tools/ai-token-cost-estimator/">AI Usage Cost Estimator</a></li>
+                </ul>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-links">
+                <a href="/">Home</a>
+                <a href="/about/">About</a>
+                <a href="/contact/">Contact</a>
+                <a href="/privacy/">Privacy</a>
+                <a href="/terms/">Terms</a>
+                <a href="/disclaimer/">Disclaimer</a>
+            </div>
+            <p>&copy; 2025 FD Maturity & Interest Calculator. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <div id="toast" class="toast">Link copied to clipboard!</div>
+
+    <script>
+        const principalInput = document.getElementById('principal');
+        const rateInput = document.getElementById('rate');
+        const timeInput = document.getElementById('time');
+        const frequencySelect = document.getElementById('frequency');
+        const calcBtn = document.getElementById('calcBtn');
+        const shareBtn = document.getElementById('shareBtn');
+        const outputDiv = document.getElementById('output');
+        const toast = document.getElementById('toast');
+
+        function formatCurrency(num) {
+            return Number(num).toLocaleString('en-IN', { maximumFractionDigits: 2, minimumFractionDigits: 2 });
+        }
+
+        function calculateFD() {
+            const P = parseFloat(principalInput.value);
+            const annualRate = parseFloat(rateInput.value);
+            const t = parseFloat(timeInput.value);
+            const n = parseInt(frequencySelect.value);
+
+            if (isNaN(P) || isNaN(annualRate) || isNaN(t) || P <= 0 || annualRate < 0 || t <= 0) {
+                outputDiv.innerHTML = `<h3>Calculation Results</h3><p style="color: #dc2626;">Please enter valid positive values for all fields.</p>`;
+                return;
+            }
+
+            const r = annualRate / 100;
+            // Formula: A = P * (1 + r/n)^(n*t)
+            const A = P * Math.pow((1 + (r / n)), (n * t));
+            const interestEarned = A - P;
+
+            outputDiv.innerHTML = `
+                <h3>Calculation Results</h3>
+                <div class="result-row">
+                    <span>Principal Amount:</span>
+                    <span>₹${formatCurrency(P)}</span>
+                </div>
+                <div class="result-row">
+                    <span>Total Interest Earned:</span>
+                    <span>₹${formatCurrency(interestEarned)}</span>
+                </div>
+                <div class="result-row total">
+                    <span>Maturity Amount:</span>
+                    <span>₹${formatCurrency(A)}</span>
+                </div>
+            `;
+        }
+
+        function loadFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            if (params.has('p')) principalInput.value = params.get('p');
+            if (params.has('r')) rateInput.value = params.get('r');
+            if (params.has('t')) timeInput.value = params.get('t');
+            if (params.has('n')) frequencySelect.value = params.get('n');
+        }
+
+        function shareLink() {
+            const params = new URLSearchParams();
+            params.set('p', principalInput.value);
+            params.set('r', rateInput.value);
+            params.set('t', timeInput.value);
+            params.set('n', frequencySelect.value);
+
+            const newUrl = `${window.location.origin}${window.location.pathname}?${params.toString()}`;
+            history.replaceState(null, '', `?${params.toString()}`);
+
+            navigator.clipboard.writeText(newUrl).then(() => {
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 2500);
+            }).catch(err => {
+                console.error('Failed to copy link: ', err);
+            });
+        }
+
+        // Initialize state on load
+        window.addEventListener('DOMContentLoaded', () => {
+            loadFromURL();
+            calculateFD();
+        });
+
+        calcBtn.addEventListener('click', calculateFD);
+        shareBtn.addEventListener('click', shareLink);
+    </script>
+</body>
+</html>

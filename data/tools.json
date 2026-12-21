@@ -2,6 +2,16 @@
   "updated_at": "2026-12-21",
   "tools": [
     {
+      "slug": "fd-maturity-calculator",
+      "title": "FD Maturity & Interest Calculator",
+      "category": "Finance",
+      "description": "Calculate fixed deposit maturity amount and compound interest.",
+      "status": "active",
+      "verified": true,
+      "created_at": "2026-12-21",
+      "last_checked": "2026-12-21"
+    },
+    {
       "slug": "exam-study-planner",
       "title": "Exam Study Planner",
       "category": "Education",
