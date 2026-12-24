@@ -1,6 +1,16 @@
 {
-  "updated_at": "2026-12-21",
+  "updated_at": "2026-12-24",
   "tools": [
+    {
+      "slug": "inflation-purchasing-power-calculator",
+      "title": "Inflation & Purchasing Power Calculator",
+      "category": "Finance",
+      "description": "Compare today's money with a future amount using an assumed inflation rate.",
+      "status": "active",
+      "verified": true,
+      "created_at": "2026-12-24",
+      "last_checked": "2026-12-24"
+    },
     {
       "slug": "fd-maturity-calculator",
       "title": "FD Maturity & Interest Calculator",

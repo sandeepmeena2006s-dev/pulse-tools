@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inflation & Purchasing Power Calculator</title>
+    <meta name="description" content="Calculate how inflation reduces your purchasing power over time. Compare today's money with a future amount using a custom assumed inflation rate.">
+    
+    <style>
+        :root {
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #cbd5e1;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header, footer {
+            text-align: center;
+            padding: 16px 0;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        header nav a, footer nav a {
+            color: var(--primary);
+            text-decoration: none;
+            margin: 0 8px;
+        }
+
+        header nav a:hover, footer nav a:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            flex: 1;
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            margin-bottom: 32px;
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        input[type="number"], select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="number"]:focus, select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        button {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        #calcBtn {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        #calcBtn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        #shareBtn {
+            background-color: #e2e8f0;
+            color: var(--text-main);
+            flex: 0.4;
+        }
+
+        #shareBtn:hover {
+            background-color: #cbd5e1;
+        }
+
+        .result-container {
+            margin-top: 24px;
+            padding: 20px;
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .result-title {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 4px;
+        }
+
+        .result-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .result-sub {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .guide-section {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            margin-bottom: 32px;
+        }
+
+        .guide-section h2 {
+            font-size: 1.25rem;
+            margin-top: 24px;
+            margin-bottom: 12px;
+            color: var(--text-main);
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 6px;
+        }
+
+        .guide-section h2:first-of-type {
+            margin-top: 0;
+        }
+
+        .guide-section p, .guide-section ul, .guide-section ol {
+            margin-bottom: 16px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .guide-section ul, .guide-section ol {
+            padding-left: 20px;
+        }
+
+        .guide-section li {
+            margin-bottom: 6px;
+        }
+
+        .faq-item {
+            margin-bottom: 16px;
+        }
+
+        .faq-question {
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1e293b;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 12px;
+            }
+            .card, .guide-section {
+                padding: 16px;
+            }
+            .btn-group {
+                flex-direction: column;
+            }
+            #shareBtn {
+                flex: 1;
+            }
+        }
+    </style>
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Inflation & Purchasing Power Calculator",
+      "operatingSystem": "All",
+      "applicationCategory": "FinanceApplication",
+      "description": "Calculate how inflation reduces purchasing power over time and project future costs using a custom inflation rate.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is purchasing power?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Purchasing power is the amount of goods and services that can be bought with a unit of currency. Inflation directly erodes purchasing power over time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is future cost calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Future cost is calculated using the compound inflation formula: Future Value = Present Value × (1 + Inflation Rate / 100)^Years."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a normal average inflation rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Historically, many central banks target an average annual inflation rate of around 2% to 3%, though actual rates fluctuate depending on economic cycles."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can purchasing power increase?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, if deflation occurs (negative inflation), prices drop and purchasing power increases. However, sustained deflation is rare and often tied to economic downturns."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this tool account for taxes and investment returns?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, this calculator focuses strictly on how baseline price inflation affects cash or static sums over time without accounting for taxes or specific investment yields."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="/">Home</a> | 
+            <a href="/about/">About</a> | 
+            <a href="/contact/">Contact</a> | 
+            <a href="/privacy/">Privacy</a> | 
+            <a href="/terms/">Terms</a> | 
+            <a href="/disclaimer/">Disclaimer</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="card">
+            <h1>Inflation & Purchasing Power Calculator</h1>
+            <p class="subtitle">Understand how price changes impact your money over time.</p>
+
+            <div class="form-group">
+                <label for="amount">Initial Amount (₹ / $)</label>
+                <input type="number" id="amount" value="100000" min="0" step="any">
+            </div>
+
+            <div class="form-group">
+                <label for="inflationRate">Assumed Annual Inflation Rate (%)</label>
+                <input type="number" id="inflationRate" value="6" min="-50" max="100" step="0.1">
+            </div>
+
+            <div class="form-group">
+                <label for="years">Time Horizon (Years)</label>
+                <input type="number" id="years" value="10" min="1" max="100" step="1">
+            </div>
+
+            <div class="btn-group">
+                <button id="calcBtn">Calculate Impact</button>
+                <button id="shareBtn" title="Copy shareable link">Share Link</button>
+            </div>
+
+            <div class="result-container" id="output">
+                <!-- Dynamically populated default result -->
+            </div>
+        </div>
+
+        <div class="guide-section">
+            <h2>How to Use the Inflation & Purchasing Power Calculator</h2>
+            <ol>
+                <li><strong>Enter Initial Amount:</strong> Input the sum of money you want to evaluate (e.g., your savings, yearly budget, or item cost).</li>
+                <li><strong>Set Inflation Rate:</strong> Provide your estimated or historical average annual percentage rate of inflation.</li>
+                <li><strong>Choose Time Horizon:</strong> Specify how many years into the future you wish to project.</li>
+                <li><strong>Click Calculate:</strong> Instantly view the estimated future cost and how much your current purchasing power will degrade.</li>
+            </ol>
+
+            <h2>How the Formula Works & Real-Life Example</h2>
+            <p>Inflation compounds over time, meaning price hikes apply to the already-increased prices from previous years. The standard compound inflation formula is:</p>
+            <p><strong>Future Cost = Present Value × (1 + r)<sup>n</sup></strong></p>
+            <p>Conversely, to find out what a future sum is worth in today's purchasing power (Discounting), the formula is:</p>
+            <p><strong>Today's Purchasing Power = Future Value / (1 + r)<sup>n</sup></strong></p>
+            <p><em>Where <strong>r</strong> is the annual inflation rate (as a decimal) and <strong>n</strong> is the number of years.</em></p>
+            
+            <p><strong>Numerical Example (INR):</strong><br>
+            Suppose you have <strong>₹1,00,000</strong> today and expect an average annual inflation rate of <strong>6%</strong> over <strong>10</strong> years.<br>
+            - Future cost of goods: ₹1,00,000 × (1 + 0.06)<sup>10</sup> = ₹1,00,000 × 1.7908 = <strong>₹1,79,085</strong>.<br>
+            - This means an item costing ₹1,00,000 today will cost approximately ₹1,79,085 in 10 years. In reverse, ₹1,00,000 ten years from now will only buy you what <strong>₹55,839</strong> buys you today in terms of purchasing power.</p>
+
+            <h2>Frequently Asked Questions (FAQs)</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">1. What is purchasing power?</div>
+                <p>Purchasing power is the amount of goods and services that can be bought with a unit of currency. Inflation directly erodes purchasing power over time.</p>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">2. How is future cost calculated?</div>
+                <p>Future cost is calculated using the compound inflation formula: Future Value = Present Value × (1 + Inflation Rate / 100)^Years.</p>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">3. What is a normal average inflation rate?</div>
+                <p>Historically, many central banks target an average annual inflation rate of around 2% to 3%, though actual rates fluctuate depending on economic cycles.</p>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">4. Can purchasing power increase?</div>
+                <p>Yes, if deflation occurs (negative inflation), prices drop and purchasing power increases. However, sustained deflation is rare and often tied to economic downturns.</p>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">5. Does this tool account for taxes and investment returns?</div>
+                <p>No, this calculator focuses strictly on how baseline price inflation affects cash or static sums over time without accounting for taxes or specific investment yields.</p>
+            </div>
+
+            <h2>Related Tools</h2>
+            <ul>
+                <li><a href="/tools/fd-maturity-calculator/">FD Maturity & Interest Calculator</a></li>
+                <li><a href="/tools/exam-study-planner/">Exam Study Planner</a></li>
+                <li><a href="/tools/tax-rate-calculator/">Tax and Take-Home Pay Estimator</a></li>
+                <li><a href="/tools/gaming-release-countdown/">Gaming Release Countdown</a></li>
+                <li><a href="/tools/unit-conversion-calculator/">Everyday Unit Converter</a></li>
+            </ul>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Inflation & Purchasing Power Calculator. All rights reserved.</p>
+        <nav style="margin-top: 8px;">
+            <a href="/">Home</a> | 
+            <a href="/about/">About</a> | 
+            <a href="/contact/">Contact</a> | 
+            <a href="/privacy/">Privacy</a> | 
+            <a href="/terms/">Terms</a> | 
+            <a href="/disclaimer/">Disclaimer</a>
+        </nav>
+    </footer>
+
+    <div class="toast" id="toast">Link copied to clipboard!</div>
+
+    <script>
+        function formatNumber(num) {
+            return new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 }).format(num);
+        }
+
+        function calculateInflation() {
+            const amountInput = parseFloat(document.getElementById('amount').value);
+            const rateInput = parseFloat(document.getElementById('inflationRate').value);
+            const yearsInput = parseInt(document.getElementById('years').value, 10);
+            const outputDiv = document.getElementById('output');
+
+            if (isNaN(amountInput) || isNaN(rateInput) || isNaN(yearsInput) || amountInput < 0 || yearsInput < 0) {
+                outputDiv.innerHTML = `<div class="result-title">Error</div><div class="result-value" style="font-size: 1.2rem; color: #dc2626;">Please enter valid numeric inputs.</div>`;
+                return;
+            }
+
+            const r = rateInput / 100;
+            const futureCost = amountInput * Math.pow((1 + r), yearsInput);
+            // Effective purchasing power of future money back in today's terms (or depreciation of today's money)
+            const todayEquivalentPower = amountInput / Math.pow((1 + r), yearsInput);
+            const totalInflationPercentage = ((futureCost - amountInput) / amountInput) * 100;
+
+            outputDiv.innerHTML = `
+                <div class="result-title">Estimated Future Cost / Value</div>
+                <div class="result-value">₹${formatNumber(futureCost)}</div>
+                <div class="result-sub">
+                    Your ₹${formatNumber(amountInput)} will have the purchasing power of roughly <strong>₹${formatNumber(todayEquivalentPower)}</strong> in ${yearsInput} years.<br>
+                    Total cumulative price increase: <strong>${totalInflationPercentage.toFixed(1)}%</strong>
+                </div>
+            `;
+        }
+
+        function handleShare() {
+            const params = new URLSearchParams({
+                amount: document.getElementById('amount').value,
+                rate: document.getElementById('inflationRate').value,
+                years: document.getElementById('years').value
+            });
+
+            const newUrl = `${window.location.origin}${window.location.pathname}?${params.toString()}`;
+            navigator.clipboard.writeText(newUrl).then(() => {
+                const toast = document.getElementById('toast');
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 2500);
+            });
+        }
+
+        function loadFromParams() {
+            const params = new URLSearchParams(window.location.search);
+            if (params.has('amount')) document.getElementById('amount').value = params.get('amount');
+            if (params.has('rate')) document.getElementById('inflationRate').value = params.get('rate');
+            if (params.has('years')) document.getElementById('years').value = params.get('years');
+        }
+
+        document.getElementById('calcBtn').addEventListener('click', calculateInflation);
+        document.getElementById('shareBtn').addEventListener('click', handleShare);
+
+        // Initialize state on load
+        window.addEventListener('DOMContentLoaded', () => {
+            loadFromParams();
+            calculateInflation();
+        });
+    </script>
+</body>
+</html>
