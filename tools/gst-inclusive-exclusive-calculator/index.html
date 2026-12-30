@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GST Inclusive & Exclusive Calculator | Instant CGST, SGST & IGST Tool</title>
+    <meta name="description" content="Calculate GST inclusive and exclusive amounts instantly. Break down CGST, SGST, IGST, and net prices easily with our free mobile-responsive GST calculator tool.">
+    
+    <!-- JSON-LD Schemas -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "GST Inclusive & Exclusive Calculator",
+      "operatingSystem": "All",
+      "applicationCategory": "FinanceApplication",
+      "description": "Calculate GST inclusive and exclusive amounts, break down CGST, SGST, and net amounts instantly.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between GST Exclusive and GST Inclusive pricing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GST Exclusive means the tax amount is added on top of the base price. GST Inclusive means the given price already includes the tax, and you need to extract the base price and tax component from it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is CGST and SGST calculated from total GST?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For intra-state transactions, the total GST rate is split equally into Central GST (CGST) and State GST (SGST). For example, a 18% GST splits into 9% CGST and 9% SGST."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use this calculator for inter-state transactions (IGST)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. While CGST and SGST apply to intra-state sales, inter-state sales apply IGST, which is equal to the total combined GST percentage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I calculate GST exclusive price manually?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Formula: GST Amount = Base Amount × (GST Rate / 100). Total Amount = Base Amount + GST Amount."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I extract GST from an inclusive price?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Formula: Base Amount = Inclusive Amount / (1 + GST Rate / 100). GST Amount = Inclusive Amount - Base Amount."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --accent-bg: #f1f5f9;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 16px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        header h1 {
+            font-size: 1.75rem;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 20px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border-color);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            background: var(--accent-bg);
+            padding: 4px;
+            border-radius: 8px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+        }
+
+        .tab.active {
+            background: var(--card-bg);
+            color: var(--primary);
+            box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+
+        input[type="number"], select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            color: var(--text-main);
+            background: #fff;
+        }
+
+        input[type="number"]:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .rate-buttons {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .rate-btn {
+            padding: 8px 4px;
+            background: var(--accent-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .rate-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background: var(--accent-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        .output-box {
+            background: var(--accent-bg);
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .output-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .output-row:last-child {
+            margin-bottom: 0;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-color);
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+        /* Guide & SEO Section Styling */
+        .content-section {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border-color);
+        }
+
+        .content-section h2 {
+            font-size: 1.25rem;
+            margin-bottom: 14px;
+            margin-top: 20px;
+            color: var(--text-main);
+        }
+
+        .content-section h2:first-child {
+            margin-top: 0;
+        }
+
+        .content-section p, .content-section ul, .content-section ol {
+            margin-bottom: 14px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .content-section ul, .content-section ol {
+            padding-left: 20px;
+        }
+
+        .content-section li {
+            margin-bottom: 6px;
+        }
+
+        .faq-item {
+            margin-bottom: 14px;
+        }
+
+        .faq-item h3 {
+            font-size: 1rem;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 30px;
+        }
+
+        footer nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 10px;
+        }
+
+        footer a {
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 8px;
+            }
+            .card, .content-section {
+                padding: 14px;
+            }
+            .rate-buttons {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>GST Inclusive & Exclusive Calculator</h1>
+            <p>Calculate CGST, SGST, and net amount instantly.</p>
+        </header>
+
+        <!-- Calculator Card -->
+        <div class="card">
+            <div class="tabs">
+                <button class="tab active" data-type="exclusive" id="tabExclusive">GST Exclusive</button>
+                <button class="tab" data-type="inclusive" id="tabInclusive">GST Inclusive</button>
+            </div>
+
+            <div class="form-group">
+                <label id="amountLabel" for="amountInput">Amount (₹)</label>
+                <input type="number" id="amountInput" value="10000" min="0" step="any">
+            </div>
+
+            <div class="form-group">
+                <label for="gstRateInput">GST Rate (%)</label>
+                <input type="number" id="gstRateInput" value="18" min="0" max="100" step="any">
+                <div class="rate-buttons">
+                    <button class="rate-btn" data-rate="0">0%</button>
+                    <button class="rate-btn" data-rate="5">5%</button>
+                    <button class="rate-btn" data-rate="12">12%</button>
+                    <button class="rate-btn active" data-rate="18">18%</button>
+                    <button class="rate-btn" data-rate="28">28%</button>
+                </div>
+            </div>
+
+            <div class="btn-container">
+                <button id="calcBtn" class="btn btn-primary">Calculate</button>
+                <button id="shareBtn" class="btn btn-secondary">Share Link</button>
+            </div>
+
+            <div id="output" class="output-box">
+                <!-- Dynamically populated or default pre-calculated view -->
+                <div class="output-row">
+                    <span>Base Amount:</span>
+                    <span id="resBase">₹10,000.00</span>
+                </div>
+                <div class="output-row">
+                    <span>CGST:</span>
+                    <span id="resCgst">₹900.00</span>
+                </div>
+                <div class="output-row">
+                    <span>SGST:</span>
+                    <span id="resSgst">₹900.00</span>
+                </div>
+                <div class="output-row">
+                    <span>Total GST:</span>
+                    <span id="resTotalGst">₹1,800.00</span>
+                </div>
+                <div class="output-row">
+                    <span>Net Amount:</span>
+                    <span id="resNet">₹11,800.00</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Guide & SEO Content Sections -->
+        <div class="content-section">
+            <h2>How to Use the GST Inclusive & Exclusive Calculator</h2>
+            <ol>
+                <li><strong>Select Calculation Mode:</strong> Choose "GST Exclusive" if you want to add GST to a base price, or "GST Inclusive" if you want to extract tax from a final grand total.</li>
+                <li><strong>Enter Amount:</strong> Type your monetary amount in Indian Rupees (₹) or standard numeric values.</li>
+                <li><strong>Choose GST Rate:</strong> Select a standard preset button (0%, 5%, 12%, 18%, 28%) or type a custom tax percentage.</li>
+                <li><strong>Instantly View Breakdown:</strong> Check the net totals, CGST, SGST, and total tax calculated immediately on click.</li>
+            </ol>
+
+            <h2>How the Formula Works & Real-Life Example</h2>
+            <p>Goods and Services Tax (GST) calculations depend heavily on whether your baseline value excludes or includes the tax:</p>
+            <ul>
+                <li><strong>GST Exclusive Formula:</strong> <br>
+                    <code>GST Amount = Base Amount × (GST Rate / 100)</code><br>
+                    <code>Total Amount = Base Amount + GST Amount</code>
+                </li>
+                <li><strong>GST Inclusive Formula:</strong> <br>
+                    <code>Base Amount = Total Amount / (1 + GST Rate / 100)</code><br>
+                    <code>GST Amount = Total Amount - Base Amount</code>
+                </li>
+            </ul>
+            <p><strong>Real-Life Example:</strong> Suppose you buy goods worth a base price of <strong>₹10,000</strong> under an <strong>18% GST</strong> exclusive slab.</p>
+            <ul>
+                <li>Total GST = ₹10,000 × (18 / 100) = <strong>₹1,800</strong></li>
+                <li>CGST (Central Tax @ 9%) = ₹1,800 / 2 = <strong>₹900</strong></li>
+                <li>SGST (State Tax @ 9%) = ₹1,800 / 2 = <strong>₹900</strong></li>
+                <li>Net Payable Amount = ₹10,000 + ₹1,800 = <strong>₹11,800</strong></li>
+            </ul>
+
+            <h2>Frequently Asked Questions (FAQs)</h2>
+            <div class="faq-item">
+                <h3>1. What is the difference between GST Exclusive and GST Inclusive pricing?</h3>
+                <p>GST Exclusive means the tax amount is calculated and added on top of the base product price. GST Inclusive means the given price already incorporates the tax, and you need to mathematically back-calculate the base price and tax components.</p>
+            </div>
+            <div class="faq-item">
+                <h3>2. How is CGST and SGST calculated from total GST?</h3>
+                <p>For standard intra-state transactions, the overall GST percentage splits evenly into Central GST (CGST) and State GST (SGST). For example, an 18% tax rate divides into 9% CGST and 9% SGST.</p>
+            </div>
+            <div class="faq-item">
+                <h3>3. Can I use this calculator for inter-state transactions (IGST)?</h3>
+                <p>Yes. While intra-state splits into CGST and SGST, inter-state sales levy Integrated GST (IGST) which equals the total combined tax percentage.</p>
+            </div>
+            <div class="faq-item">
+                <h3>4. How do I calculate GST exclusive price manually?</h3>
+                <p>Multiply the base amount by the decimal tax rate (e.g., 0.18 for 18%) and add it back to the original price to find the total gross invoice value.</p>
+            </div>
+            <div class="faq-item">
+                <h3>5. How do I extract GST from an inclusive price?</h3>
+                <p>Divide the inclusive gross amount by `(1 + rate/100)` to isolate the base cost, then subtract it from the total gross amount to get the exact tax burden.</p>
+            </div>
+
+            <h2>Related Tools</h2>
+            <ul>
+                <li><a href="/tools/youtube-thumbnail-downloader/">YouTube Thumbnail Preview & Link Generator</a></li>
+                <li><a href="/tools/inflation-purchasing-power-calculator/">Inflation & Purchasing Power Calculator</a></li>
+                <li><a href="/tools/fd-maturity-calculator/">FD Maturity & Interest Calculator</a></li>
+                <li><a href="/tools/exam-study-planner/">Exam Study Planner</a></li>
+                <li><a href="/tools/tax-rate-calculator/">Tax and Take-Home Pay Estimator</a></li>
+            </ul>
+        </div>
+
+        <footer>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/about">About</a>
+                <a href="/contact">Contact</a>
+                <a href="/privacy">Privacy Policy</a>
+                <a href="/terms">Terms</a>
+                <a href="/disclaimer">Disclaimer</a>
+            </nav>
+            <p>&copy; 2025 GST Calculator Tool. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabExclusive = document.getElementById('tabExclusive');
+            const tabInclusive = document.getElementById('tabInclusive');
+            const amountLabel = document.getElementById('amountLabel');
+            const amountInput = document.getElementById('amountInput');
+            const gstRateInput = document.getElementById('gstRateInput');
+            const rateButtons = document.querySelectorAll('.rate-btn');
+            const calcBtn = document.getElementById('calcBtn');
+            const shareBtn = document.getElementById('shareBtn');
+
+            const resBase = document.getElementById('resBase');
+            const resCgst = document.getElementById('resCgst');
+            const resSgst = document.getElementById('resSgst');
+            const resTotalGst = document.getElementById('resTotalGst');
+            const resNet = document.getElementById('resNet');
+
+            let calcMode = 'exclusive'; // 'exclusive' or 'inclusive'
+
+            // Restore from URL Search Params if present
+            const params = new URLSearchParams(window.location.search);
+            if (params.has('mode')) {
+                calcMode = params.get('mode');
+                if (calcMode === 'inclusive') {
+                    tabInclusive.click();
+                } else {
+                    tabExclusive.click();
+                }
+            }
+            if (params.has('amount')) {
+                amountInput.value = params.get('amount');
+            }
+            if (params.has('rate')) {
+                const r = params.get('rate');
+                gstRateInput.value = r;
+                rateButtons.forEach(btn => {
+                    if (btn.getAttribute('data-rate') === r) {
+                        btn.classList.add('active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                });
+            }
+
+            // Tab switching logic
+            tabExclusive.addEventListener('click', () => {
+                calcMode = 'exclusive';
+                tabExclusive.classList.add('active');
+                tabInclusive.classList.remove('active');
+                amountLabel.textContent = 'Base Amount (₹)';
+                calculateGST();
+            });
+
+            tabInclusive.addEventListener('click', () => {
+                calcMode = 'inclusive';
+                tabInclusive.classList.add('active');
+                tabExclusive.classList.remove('active');
+                amountLabel.textContent = 'Inclusive Amount (₹)';
+                calculateGST();
+            });
+
+            // Preset rate buttons logic
+            rateButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    rateButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    gstRateInput.value = btn.getAttribute('data-rate');
+                    calculateGST();
+                });
+            });
+
+            // Custom rate input removes active state from presets if mismatch
+            gstRateInput.addEventListener('input', () => {
+                const val = gstRateInput.value;
+                let matched = false;
+                rateButtons.forEach(btn => {
+                    if (btn.getAttribute('data-rate') === val) {
+                        btn.classList.add('active');
+                        matched = true;
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                });
+                calculateGST();
+            });
+
+            amountInput.addEventListener('input', calculateGST);
+
+            function formatINR(val) {
+                return '₹' + Number(val).toLocaleString('en-IN', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                });
+            }
+
+            function calculateGST() {
+                const amount = parseFloat(amountInput.value) || 0;
+                const rate = parseFloat(gstRateInput.value) || 0;
+
+                let base = 0, totalGst = 0, net = 0;
+
+                if (calcMode === 'exclusive') {
+                    base = amount;
+                    totalGst = base * (rate / 100);
+                    net = base + totalGst;
+                } else {
+                    net = amount;
+                    base = rate === 0 ? net : net / (1 + (rate / 100));
+                    totalGst = net - base;
+                }
+
+                const cgst = totalGst / 2;
+                const sgst = totalGst / 2;
+
+                resBase.textContent = formatINR(base);
+                resCgst.textContent = formatINR(cgst);
+                resSgst.textContent = formatINR(sgst);
+                resTotalGst.textContent = formatINR(totalGst);
+                resNet.textContent = formatINR(net);
+            }
+
+            calcBtn.addEventListener('click', calculateGST);
+
+            // Share Button Handler using URLSearchParams
+            shareBtn.addEventListener('click', () => {
+                const searchParams = new URLSearchParams();
+                searchParams.set('mode', calcMode);
+                searchParams.set('amount', amountInput.value);
+                searchParams.set('rate', gstRateInput.value);
+
+                const shareUrl = `${window.location.origin}${window.location.pathname}?${searchParams.toString()}`;
+                
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(shareUrl).then(() => {
+                        const originalText = shareBtn.textContent;
+                        shareBtn.textContent = 'Link Copied!';
+                        setTimeout(() => {
+                            shareBtn.textContent = originalText;
+                        }, 2000);
+                    }).catch(() => {
+                        prompt('Copy this link:', shareUrl);
+                    });
+                } else {
+                    prompt('Copy this link:', shareUrl);
+                }
+            });
+
+            // Trigger initial calculation on load to ensure sync
+            calculateGST();
+        });
+    </script>
+</body>
+</html>
