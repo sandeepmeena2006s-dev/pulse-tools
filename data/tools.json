@@ -2,6 +2,16 @@
   "updated_at": "2026-12-31",
   "tools": [
     {
+      "slug": "bmi-ideal-weight-calculator",
+      "title": "BMI & Ideal Body Weight Calculator",
+      "category": "Health",
+      "description": "Check Body Mass Index and healthy weight range.",
+      "status": "active",
+      "verified": true,
+      "created_at": "2026-12-31",
+      "last_checked": "2026-12-31"
+    },
+    {
       "slug": "gst-inclusive-exclusive-calculator",
       "title": "GST Inclusive & Exclusive Calculator",
       "category": "Finance",

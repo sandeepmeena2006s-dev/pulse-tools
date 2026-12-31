@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI & Ideal Body Weight Calculator - Check Healthy Weight Range</title>
+    <meta name="description" content="Calculate your Body Mass Index (BMI) and discover your ideal body weight range instantly with our free, mobile-friendly calculator. Includes health categories and formulas.">
+    
+    <style>
+        :root {
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --border-color: #cbd5e1;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 16px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        header h1 {
+            font-size: 1.75rem;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            color: #1e293b;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            background: #fff;
+            color: var(--text-main);
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        #calcBtn {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        #calcBtn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        #shareBtn {
+            background-color: #e2e8f0;
+            color: #334155;
+        }
+
+        #shareBtn:hover {
+            background-color: #cbd5e1;
+        }
+
+        #output {
+            margin-top: 20px;
+            padding: 16px;
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 8px;
+        }
+
+        .result-title {
+            font-weight: 600;
+            color: #0369a1;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .result-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0c4a6e;
+            margin-bottom: 8px;
+        }
+
+        .result-category {
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .guide-section {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .guide-section h2 {
+            font-size: 1.25rem;
+            color: #0f172a;
+            margin-top: 20px;
+            margin-bottom: 12px;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 8px;
+        }
+
+        .guide-section h2:first-child {
+            margin-top: 0;
+        }
+
+        .guide-section p, .guide-section li {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+
+        .guide-section ul, .guide-section ol {
+            padding-left: 20px;
+            margin-bottom: 16px;
+        }
+
+        .faq-item {
+            margin-bottom: 16px;
+        }
+
+        .faq-item h3 {
+            font-size: 1rem;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            margin-top: 40px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "BMI & Ideal Body Weight Calculator",
+      "operatingSystem": "All",
+      "applicationCategory": "HealthApplication",
+      "description": "Calculate your Body Mass Index (BMI) and discover your ideal body weight range instantly.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a normal BMI range?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For adults, a normal and healthy BMI ranges from 18.5 to 24.9 based on World Health Organization (WHO) guidelines."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is Ideal Body Weight calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ideal body weight is typically estimated using the Devine formula, which calculates baseline weight based on height and gender."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is BMI accurate for athletes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, BMI may overestimate body fat in athletes or individuals with high muscle mass because muscle weighs more than fat."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use this calculator if I am under 18?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "BMI for children and teens is age and sex-specific. This standard calculator is designed primarily for adults aged 18 and over."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does a BMI over 30 indicate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A BMI of 30 or higher falls into the obesity category, which may increase the risk of certain chronic health conditions."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>BMI & Ideal Body Weight Calculator</h1>
+            <p>Check your Body Mass Index and find your healthy weight range.</p>
+        </header>
+
+        <main>
+            <div class="card">
+                <div class="form-group">
+                    <label for="unitSystem">Unit System</label>
+                    <select id="unitSystem">
+                        <option value="metric">Metric (cm, kg)</option>
+                        <option value="imperial">Imperial (ft, in, lbs)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="gender">Gender</label>
+                    <select id="gender">
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="age">Age (Years)</label>
+                    <input type="number" id="age" value="25" min="2" max="120">
+                </div>
+
+                <div id="metricInputs">
+                    <div class="form-group">
+                        <label for="heightCm">Height (cm)</label>
+                        <input type="number" id="heightCm" value="175" min="50" max="250">
+                    </div>
+                    <div class="form-group">
+                        <label for="weightKg">Weight (kg)</label>
+                        <input type="number" id="weightKg" value="70" min="10" max="300">
+                    </div>
+                </div>
+
+                <div id="imperialInputs" class="hidden">
+                    <div class="form-group input-row">
+                        <div>
+                            <label for="heightFt">Height (feet)</label>
+                            <input type="number" id="heightFt" value="5" min="1" max="8">
+                        </div>
+                        <div>
+                            <label for="heightIn">Height (inches)</label>
+                            <input type="number" id="heightIn" value="9" min="0" max="11">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="weightLbs">Weight (lbs)</label>
+                        <input type="number" id="weightLbs" value="154" min="20" max="660">
+                    </div>
+                </div>
+
+                <div class="btn-container">
+                    <button id="calcBtn">Calculate BMI</button>
+                    <button id="shareBtn" type="button">Share Link</button>
+                </div>
+
+                <div id="output" aria-live="polite">
+                    <!-- Default pre-calculated output injected by JS -->
+                </div>
+            </div>
+
+            <div class="guide-section">
+                <h2>How to Use the BMI & Ideal Body Weight Calculator</h2>
+                <ol>
+                    <li>Select your preferred measurement units (Metric or Imperial).</li>
+                    <li>Choose your gender and enter your age, height, and current weight.</li>
+                    <li>Click the <strong>Calculate BMI</strong> button to instantly view your results.</li>
+                    <li>Review your calculated BMI score, health category, and healthy weight range.</li>
+                </ol>
+
+                <h2>How the Formula Works & Real-Life Example</h2>
+                <p><strong>BMI Formula (Metric):</strong> $\text{BMI} = \frac{\text{Weight (kg)}}{\text{Height (m)}^2}$</p>
+                <p><strong>Ideal Body Weight (Devine Formula):</strong></p>
+                <ul>
+                    <li>Male: $50\text{kg} + 2.3\text{kg} \times \text{each inch over 5 feet}$</li>
+                    <li>Female: $45.5\text{kg} + 2.3\text{kg} \times \text{each inch over 5 feet}$</li>
+                </ul>
+                <p><strong>Example Walkthrough:</strong> Consider an adult male who is 175 cm (approx. 5 feet 9 inches) tall and weighs 70 kg. First, convert height to meters: $1.75\text{ m}$. Square the height: $1.75 \times 1.75 = 3.0625$. Divide the weight by the squared height: $70 / 3.0625 = 22.86$. A BMI of 22.86 falls cleanly within the normal and healthy weight range (18.5 – 24.9).</p>
+
+                <h2>Frequently Asked Questions (FAQs)</h2>
+                
+                <div class="faq-item">
+                    <h3>1. What is a normal BMI range?</h3>
+                    <p>For adults, a normal and healthy BMI ranges from 18.5 to 24.9 based on World Health Organization (WHO) guidelines.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>2. How is Ideal Body Weight calculated?</h3>
+                    <p>Ideal body weight is typically estimated using the Devine formula, which calculates baseline weight based on height and gender.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>3. Is BMI accurate for athletes?</h3>
+                    <p>No, BMI may overestimate body fat in athletes or individuals with high muscle mass because muscle weighs more than fat.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>4. Can I use this calculator if I am under 18?</h3>
+                    <p>BMI for children and teens is age and sex-specific. This standard calculator is designed primarily for adults aged 18 and over.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>5. What does a BMI over 30 indicate?</h3>
+                    <p>A BMI of 30 or higher falls into the obesity category, which may increase the risk of certain chronic health conditions.</p>
+                </div>
+
+                <h2>Related Tools</h2>
+                <ul>
+                    <li><a href="/tools/gst-inclusive-exclusive-calculator/">GST Inclusive & Exclusive Calculator</a></li>
+                    <li><a href="/tools/youtube-thumbnail-downloader/">YouTube Thumbnail Preview & Link Generator</a></li>
+                    <li><a href="/tools/inflation-purchasing-power-calculator/">Inflation & Purchasing Power Calculator</a></li>
+                    <li><a href="/tools/fd-maturity-calculator/">FD Maturity & Interest Calculator</a></li>
+                    <li><a href="/tools/exam-study-planner/">Exam Study Planner</a></li>
+                </ul>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-links">
+                <a href="/">Home</a>
+                <a href="/about">About</a>
+                <a href="/contact">Contact</a>
+                <a href="/privacy">Privacy</a>
+                <a href="/terms">Terms</a>
+                <a href="/disclaimer">Disclaimer</a>
+            </div>
+            <p>&copy; 2026 BMI & Ideal Body Weight Calculator. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        const unitSystem = document.getElementById('unitSystem');
+        const metricInputs = document.getElementById('metricInputs');
+        const imperialInputs = document.getElementById('imperialInputs');
+        const gender = document.getElementById('gender');
+        const age = document.getElementById('age');
+        const heightCm = document.getElementById('heightCm');
+        const weightKg = document.getElementById('weightKg');
+        const heightFt = document.getElementById('heightFt');
+        const heightIn = document.getElementById('heightIn');
+        const weightLbs = document.getElementById('weightLbs');
+        const calcBtn = document.getElementById('calcBtn');
+        const shareBtn = document.getElementById('shareBtn');
+        const output = document.getElementById('output');
+
+        function toggleUnits() {
+            if (unitSystem.value === 'metric') {
+                metricInputs.classList.remove('hidden');
+                imperialInputs.classList.add('hidden');
+            } else {
+                metricInputs.classList.add('hidden');
+                imperialInputs.classList.remove('hidden');
+            }
+        }
+
+        function calculateBMI() {
+            let hMeters, wKg;
+
+            if (unitSystem.value === 'metric') {
+                hMeters = parseFloat(heightCm.value) / 100;
+                wKg = parseFloat(weightKg.value);
+            } else {
+                const totalInches = (parseFloat(heightFt.value) * 12) + parseFloat(heightIn.value);
+                hMeters = totalInches * 0.0254;
+                wKg = parseFloat(weightLbs.value) * 0.453592;
+            }
+
+            if (!hMeters || !wKg || hMeters <= 0 || wKg <= 0) {
+                output.innerHTML = `<div class="result-title">Error</div><div class="result-value">Invalid Input</div><div class="result-category">Please enter positive numbers for height and weight.</div>`;
+                return;
+            }
+
+            const bmi = wKg / (hMeters * hMeters);
+            
+            // Healthy weight range (BMI 18.5 - 24.9)
+            const minHealthyKg = 18.5 * (hMeters * hMeters);
+            const maxHealthyKg = 24.9 * (hMeters * hMeters);
+
+            let category = "";
+            let color = "";
+
+            if (bmi < 18.5) {
+                category = "Underweight";
+                color = "#0284c7";
+            } else if (bmi >= 18.5 && bmi < 25) {
+                category = "Normal weight";
+                color = "#16a34a";
+            } else if (bmi >= 25 && bmi < 30) {
+                category = "Overweight";
+                color = "#ca8a04";
+            } else {
+                category = "Obesity";
+                color = "#dc2626";
+            }
+
+            let displayMinWeight, displayMaxWeight, unitLabel;
+            if (unitSystem.value === 'metric') {
+                displayMinWeight = minHealthyKg.toFixed(1) + " kg";
+                displayMaxWeight = maxHealthyKg.toFixed(1) + " kg";
+            } else {
+                displayMinWeight = (minHealthyKg * 2.20462).toFixed(1) + " lbs";
+                displayMaxWeight = (maxHealthyKg * 2.20462).toFixed(1) + " lbs";
+            }
+
+            output.innerHTML = `
+                <div class="result-title">Your BMI Result</div>
+                <div class="result-value">${bmi.toFixed(1)}</div>
+                <div class="result-category" style="color: ${color};">Category: <strong>${category}</strong></div>
+                <div class="result-category" style="margin-top: 6px;">Healthy Weight Range: <strong>${displayMinWeight} – ${displayMaxWeight}</strong></div>
+            `;
+        }
+
+        function restoreFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            if (params.has('unit')) {
+                unitSystem.value = params.get('unit');
+                toggleUnits();
+            }
+            if (params.has('gender')) gender.value = params.get('gender');
+            if (params.has('age')) age.value = params.get('age');
+            if (params.has('hc')) heightCm.value = params.get('hc');
+            if (params.has('wk')) weightKg.value = params.get('wk');
+            if (params.has('hf')) heightFt.value = params.get('hf');
+            if (params.has('hi')) heightIn.value = params.get('hi');
+            if (params.has('wl')) weightLbs.value = params.get('wl');
+        }
+
+        shareBtn.addEventListener('click', () => {
+            const params = new URLSearchParams();
+            params.set('unit', unitSystem.value);
+            params.set('gender', gender.value);
+            params.set('age', age.value);
+            params.set('hc', heightCm.value);
+            params.set('wk', weightKg.value);
+            params.set('hf', heightFt.value);
+            params.set('hi', heightIn.value);
+            params.set('wl', weightLbs.value);
+
+            const shareUrl = `${window.location.origin}${window.location.pathname}?${params.toString()}`;
+            navigator.clipboard.writeText(shareUrl).then(() => {
+                alert('Shareable link copied to clipboard!');
+            }).catch(() => {
+                prompt('Copy this link:', shareUrl);
+            });
+        });
+
+        unitSystem.addEventListener('change', () => {
+            toggleUnits();
+            calculateBMI();
+        });
+
+        calcBtn.addEventListener('click', calculateBMI);
+
+        // Initialization
+        restoreFromURL();
+        calculateBMI();
+    </script>
+</body>
+</html>
