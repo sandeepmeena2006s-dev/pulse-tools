@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Loan EMI & Prepayment Calculator - Calculate Interest Savings</title>
+    <meta name="description" content="Free online Home Loan EMI & Prepayment Calculator. Easily calculate your monthly mortgage installments, total interest payable, and massive savings from extra prepayments.">
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-dark: #059669;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #cbd5e1;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 16px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-prefix {
+            position: absolute;
+            left: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 12px 12px 12px 28px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="number"].no-prefix {
+            padding-left: 12px;
+        }
+
+        input[type="number"]:focus {
+            border-color: var(--primary);
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        button {
+            flex: 1;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: var(--primary-dark);
+        }
+
+        #shareBtn {
+            background-color: #3b82f6;
+        }
+        #shareBtn:hover {
+            background-color: #2563eb;
+        }
+
+        #output {
+            margin-top: 24px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        @media(min-width: 550px) {
+            .results-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .result-box {
+            background: #f1f5f9;
+            padding: 14px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .result-box.highlight {
+            border-left-color: #3b82f6;
+            background: #eff6ff;
+        }
+
+        .result-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .result-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .guide-section {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .guide-section h2 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: var(--text-main);
+            border-bottom: 2px solid var(--bg-color);
+            padding-bottom: 8px;
+        }
+
+        .guide-section p, .guide-section li {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .guide-section ul, .guide-section ol {
+            padding-left: 20px;
+            margin-bottom: 16px;
+        }
+
+        .guide-section table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            font-size: 0.9rem;
+        }
+
+        .guide-section th, .guide-section td {
+            border: 1px solid var(--border-color);
+            padding: 8px 12px;
+            text-align: left;
+        }
+
+        .guide-section th {
+            background-color: #f1f5f9;
+        }
+
+        .related-tools ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .related-tools li {
+            margin-bottom: 8px;
+        }
+
+        .related-tools a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .related-tools a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            padding: 20px 0;
+            border-top: 1px solid var(--border-color);
+            margin-top: 30px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: var(--text-main);
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Home Loan EMI & Prepayment Calculator</h1>
+            <p>Calculate your monthly mortgage commitments and evaluate massive interest savings from extra prepayments.</p>
+        </header>
+
+        <!-- Calculator Card -->
+        <div class="card">
+            <div class="input-group">
+                <label for="loanAmount">Loan Amount (₹ / $)</label>
+                <div class="input-wrapper">
+                    <span class="input-prefix">₹</span>
+                    <input type="number" id="loanAmount" value="5000000" min="1" step="10000">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="interestRate">Annual Interest Rate (%)</label>
+                <div class="input-wrapper">
+                    <input type="number" id="interestRate" class="no-prefix" value="8.5" min="0.1" max="50" step="0.1" style="padding-left:12px;">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="loanTenure">Loan Tenure (Years)</label>
+                <div class="input-wrapper">
+                    <input type="number" id="loanTenure" class="no-prefix" value="20" min="1" max="50" step="1" style="padding-left:12px;">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="extraPayment">Optional Extra Prepayment (Monthly)</label>
+                <div class="input-wrapper">
+                    <span class="input-prefix">₹</span>
+                    <input type="number" id="extraPayment" value="10000" min="0" step="1000">
+                </div>
+            </div>
+
+            <div class="btn-container">
+                <button id="calcBtn">Calculate EMI & Savings</button>
+                <button id="shareBtn" type="button">Share Link</button>
+            </div>
+
+            <div id="output"></div>
+        </div>
+
+        <!-- Guide Sections -->
+        <div class="guide-section">
+            <h2>How to Use the Home Loan EMI & Prepayment Calculator</h2>
+            <ol>
+                <li><strong>Enter Loan Amount:</strong> Input the total principal amount borrowed from your financial institution.</li>
+                <li><strong>Set Interest Rate:</strong> Provide the annual percentage rate (APR) charged on your loan.</li>
+                <li><strong>Specify Tenure:</strong> Enter the total repayment timeframe in years.</li>
+                <li><strong>Add Prepayments (Optional):</strong> Enter any extra amount you intend to pay monthly towards the principal to view reduced tenure and interest savings. Click <strong>Calculate EMI & Savings</strong>.</li>
+            </ol>
+        </div>
+
+        <div class="guide-section">
+            <h2>How the Formula Works & Real-Life Example</h2>
+            <p>The standard Equated Monthly Installment (EMI) is calculated using the mathematical formula:</p>
+            <p><strong>EMI = [P × r × (1 + r)^n] / [(1 + r)^n – 1]</strong></p>
+            <p>Where:</p>
+            <ul>
+                <li><strong>P</strong> = Principal loan amount</li>
+                <li><strong>r</strong> = Monthly interest rate (Annual rate divided by 12 months, expressed as a decimal)</li>
+                <li><strong>n</strong> = Total number of monthly payments (Tenure in years × 12)</li>
+            </ul>
+            
+            <p><strong>Real-Life Example:</strong></p>
+            <p>Consider a home loan of <strong>₹50,00,000</strong> at an annual interest rate of <strong>8.5%</strong> for a duration of <strong>20 years</strong> (240 months).</p>
+            <ul>
+                <li>Monthly Interest Rate ($r$) = $8.5 / (12 \times 100) = 0.0070833$</li>
+                <li>Total Months ($n$) = $20 \times 12 = 240$</li>
+                <li>Standard Monthly EMI = <strong>₹43,391</strong></li>
+                <li>Total Interest Paid (Standard) = ₹54,13,874</li>
+            </ul>
+            <p>If you make an <strong>extra monthly prepayment of ₹10,000</strong>, your total payment per month becomes ₹53,391. This aggressively cuts down the principal balance, reducing your effective loan duration down to ~13 years and saving over <strong>₹19,00,000</strong> in total lifetime interest!</p>
+        </div>
+
+        <div class="guide-section">
+            <h2>Frequently Asked Questions (FAQs)</h2>
+            
+            <p><strong>1. What is a home loan EMI?</strong></p>
+            <p>EMI stands for Equated Monthly Installment. It is a fixed payment made by a borrower to a lender every month until the loan is completely paid off.</p>
+
+            <p><strong>2. How does prepayment reduce loan burden?</strong></p>
+            <p>Prepayments go directly towards reducing the core principal balance. Since interest is calculated on the remaining principal, lowering the principal reduces the subsequent interest charged every month.</p>
+
+            <p><strong>3. Are there penalties for home loan prepayment?</strong></p>
+            <p>Under floating-rate home loans governed by regulations in major regions (like RBI guidelines in India), banks generally cannot levy prepayment penalties for individual borrowers. Always verify with your specific lender.</p>
+
+            <p><strong>4. Should I choose lower EMI or shorter tenure when prepaying?</strong></p>
+            <p>Opting for a shorter tenure maximizes your interest savings. Keeping the tenure fixed while reducing your EMI gives you monthly cash-flow flexibility instead.</p>
+
+            <p><strong>5. Can I use this calculator for currencies other than INR?</strong></p>
+            <p>Yes, the mathematical formula is currency-agnostic. You can interpret the figures as Dollars ($), Euros (€), Rupees (₹), or any other monetary unit.</p>
+        </div>
+
+        <div class="guide-section related-tools">
+            <h2>Related Tools</h2>
+            <ul>
+                <li><a href="/tools/bmi-ideal-weight-calculator/">BMI & Ideal Body Weight Calculator</a></li>
+                <li><a href="/tools/gst-inclusive-exclusive-calculator/">GST Inclusive & Exclusive Calculator</a></li>
+                <li><a href="/tools/youtube-thumbnail-downloader/">YouTube Thumbnail Preview & Link Generator</a></li>
+                <li><a href="/tools/inflation-purchasing-power-calculator/">Inflation & Purchasing Power Calculator</a></li>
+                <li><a href="/tools/fd-maturity-calculator/">FD Maturity & Interest Calculator</a></li>
+            </ul>
+        </div>
+
+        <footer>
+            <div class="footer-links">
+                <a href="/">Home</a>
+                <a href="/about/">About</a>
+                <a href="/contact/">Contact</a>
+                <a href="/privacy/">Privacy Policy</a>
+                <a href="/terms/">Terms of Service</a>
+                <a href="/disclaimer/">Disclaimer</a>
+            </div>
+            <p>&copy; 2025 Home Loan EMI & Prepayment Calculator. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- JSON-LD Schemas -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Home Loan EMI & Prepayment Calculator",
+      "operatingSystem": "All",
+      "applicationCategory": "FinanceApplication",
+      "description": "Calculate monthly mortgage installments, total interest, and savings generated from extra prepayments.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a home loan EMI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "EMI stands for Equated Monthly Installment. It is a fixed payment made by a borrower to a lender every month until the loan is completely paid off."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does prepayment reduce loan burden?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Prepayments go directly towards reducing the core principal balance. Since interest is calculated on the remaining principal, lowering the principal reduces the subsequent interest charged every month."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are there penalties for home loan prepayment?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under floating-rate home loans governed by regulations in major regions, banks generally cannot levy prepayment penalties for individual borrowers. Always verify with your specific lender."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I choose lower EMI or shorter tenure when prepaying?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Opting for a shorter tenure maximizes your interest savings. Keeping the tenure fixed while reducing your EMI gives you monthly cash-flow flexibility instead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use this calculator for currencies other than INR?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, the mathematical formula is currency-agnostic. You can interpret the figures as Dollars, Euros, Rupees, or any other monetary unit."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <!-- Vanilla JS Logic -->
+    <script>
+        function formatCurrency(num) {
+            return new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(Math.round(num));
+        }
+
+        function calculateLoan() {
+            const P = parseFloat(document.getElementById('loanAmount').value);
+            const annualRate = parseFloat(document.getElementById('interestRate').value);
+            const years = parseFloat(document.getElementById('loanTenure').value);
+            const extra = parseFloat(document.getElementById('extraPayment').value) || 0;
+
+            const r = annualRate / 12 / 100;
+            const n = years * 12;
+
+            if (isNaN(P) || isNaN(r) || isNaN(n) || P <= 0 || r < 0 || n <= 0) {
+                document.getElementById('output').innerHTML = `<p style="color:red; text-align:center;">Please enter valid positive numbers for all fields.</p>`;
+                return;
+            }
+
+            // Standard EMI formula
+            let standardEMI = 0;
+            if (r === 0) {
+                standardEMI = P / n;
+            } else {
+                standardEMI = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+            }
+
+            let standardTotalPayment = standardEMI * n;
+            let standardTotalInterest = standardTotalPayment - P;
+
+            // Prepayment Simulation (Month-by-Month loop)
+            let balanceWithExtra = P;
+            let totalMonthsWithExtra = 0;
+            let totalInterestWithExtra = 0;
+            let currentMonth = 0;
+
+            // Safety limit of 100 years loop protection
+            while (balanceWithExtra > 0 && currentMonth < 1200) {
+                currentMonth++;
+                let interestForMonth = balanceWithExtra * r;
+                totalInterestWithExtra += interestForMonth;
+                
+                let principalPaid = standardEMI - interestForMonth + extra;
+                
+                if (balanceWithExtra <= principalPaid) {
+                    // Final month adjustment
+                    principalPaid = balanceWithExtra;
+                    balanceWithExtra = 0;
+                } else {
+                    balanceWithExtra -= principalPaid;
+                }
+            }
+
+            totalMonthsWithExtra = currentMonth;
+            let yearsSaved = Math.max(0, (n - totalMonthsWithExtra) / 12).toFixed(1);
+            let interestSaved = Math.max(0, standardTotalInterest - totalInterestWithExtra);
+
+            // Render Output
+            let html = `
+                <div class="results-grid">
+                    <div class="result-box">
+                        <div class="result-label">Standard Monthly EMI</div>
+                        <div class="result-value">₹ ${formatCurrency(standardEMI)}</div>
+                    </div>
+                    <div class="result-box">
+                        <div class="result-label">Total Interest (Standard)</div>
+                        <div class="result-value">₹ ${formatCurrency(standardTotalInterest)}</div>
+                    </div>
+                    <div class="result-box highlight">
+                        <div class="result-label">Interest Saved via Prepayment</div>
+                        <div class="result-value" style="color: #059669;">₹ ${formatCurrency(interestSaved)}</div>
+                    </div>
+                    <div class="result-box highlight">
+                        <div class="result-label">Time Saved</div>
+                        <div class="result-value" style="color: #2563eb;">${yearsSaved} Years (${totalMonthsWithExtra} Months)</div>
+                    </div>
+                </div>
+                <p style="font-size:0.85rem; color: var(--text-muted); text-align:center;">
+                    * Regular tenure: ${years} Years (${n} Months) | Tenure with prepayment: ${(totalMonthsWithExtra/12).toFixed(1)} Years
+                </p>
+            `;
+
+            document.getElementById('output').innerHTML = html;
+        }
+
+        // Restore parameters from URL if present
+        function restoreFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            if (params.has('loanAmount')) document.getElementById('loanAmount').value = params.get('loanAmount');
+            if (params.has('interestRate')) document.getElementById('interestRate').value = params.get('interestRate');
+            if (params.has('loanTenure')) document.getElementById('loanTenure').value = params.get('loanTenure');
+            if (params.has('extraPayment')) document.getElementById('extraPayment').value = params.get('extraPayment');
+        }
+
+        // Share Link handler
+        document.getElementById('shareBtn').addEventListener('click', function() {
+            const params = new URLSearchParams({
+                loanAmount: document.getElementById('loanAmount').value,
+                interestRate: document.getElementById('interestRate').value,
+                loanTenure: document.getElementById('loanTenure').value,
+                extraPayment: document.getElementById('extraPayment').value
+            });
+            const newUrl = `${window.location.pathname}?${params.toString()}`;
+            window.history.replaceState({}, '', newUrl);
+
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                alert('Sharable link copied to clipboard!');
+            }).catch(() => {
+                prompt('Copy your custom tool link:', window.location.href);
+            });
+        });
+
+        document.getElementById('calcBtn').addEventListener('click', calculateLoan);
+
+        // Run on load
+        window.addEventListener('DOMContentLoaded', () => {
+            restoreFromURL();
+            calculateLoan();
+        });
+    </script>
+</body>
+</html>
